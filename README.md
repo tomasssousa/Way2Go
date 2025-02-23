@@ -51,9 +51,8 @@ Supomos que, para conseguirmos implementar estas funcionalidades, será necessá
 
 ### Elevator Pitch
 
-Já imaginou nunca mais perder tempo à procura de horários de transportes e os seus pontos de acesso. A nossa aplicação vem para revolucionar a forma como abordamos estes meios, concentrando os mais diversos transportes numa só interface e oferece um sistema prático de filtragem: basta inserir o seu ponto de partida, o destino onde pretende chegar e os seus meios de transporte preferidos, e nós mostramos os melhores horários e os pontos de acesso mais próximos – tudo em tempo real!
+Já imaginou nunca mais perder tempo à procura de horários de transportes e os seus pontos de acesso. A nossa aplicação vem para revolucionar a forma como abordamos estes meios, concentrando os mais diversos transportes numa só interface e oferecendo um sistema prático de filtragem: basta inserir o seu ponto de partida, o destino onde pretende chegar e os seus meios de transporte preferidos, e nós mostramos os melhores horários e os pontos de acesso mais próximos, e nós tratamos do resto!
 
-Seja para otimizar sua rotina ou encontrar a opção mais rápida e confortável, nós conectamos você ao melhor caminho, sempre!
 Quer queira melhorar a sua rotina ou simplesmente encontrar a opção mais cómoda para o transportar, nós tratamos de encontrar a melhor opção para si!
 
 Ficou interessado? Então comece já hoje a utilizar a nossa aplicação!
