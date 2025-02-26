@@ -61,23 +61,20 @@ Ficou interessado? Então comece já hoje a utilizar a nossa aplicação!
 
 ### User Stories
 
-1º As a user I want to check the schedule of my transport so that I can arrive in time;
+1º As a user ,I want to check the schedule of my transport, so that I can arrive in time;
 
-2º As a regular user I want to have an account so that I can save my favorite schedules and transports;
+2º As a regular user, I want to save my favorite schedules and transports, so that I can easily access the same schedules and transports;
 
 3º As a regular user, I want to be able to filter the type of transportation the app shows me,
     so that I am able to search for the information i am looking for in a easier way;
 
-4º As a user I want to see the traffic so that I can choose the best transport for my needs;
+4º As a user, I want to see the traffic, so that I can choose the best transport for my needs;
 
-5º As a user I want to be able to view in real time my transport so that I can better manage my time;
+5º As a user, I want to be able to view in real time my transport, so that I can better manage my time;
 
+6º As a user, I want to be able to plan my ride, so that I know the fastest way to get to my destination;
 
-6º As a user I want to be able to plan my ride so that I know the fastest way to get to my destination;
-
-
-7º As a user/student user, I want would like to know about some of the discounts associated with the transportation I am seeing
-so that if I am in line to use any discounts, I can search, outside of the app, more about them and save money. (EX: Andante);
+7º As a user, I want to create an account, so that I can synchronize the app across all my devices;
 
 ### Modelo de Domínio
 
