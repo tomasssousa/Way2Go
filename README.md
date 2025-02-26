@@ -63,7 +63,7 @@ Ficou interessado? Então comece já hoje a utilizar a nossa aplicação!
 
 1º As a user ,I want to check the schedule of my transport, so that I can arrive in time;
 
-2º As a regular user, I want to save my favorite schedules and transports, so that I can easily access the same schedules and transports;
+2º As a regular user, I want to save the schedules and transports that I frequently use, so that I can access them quickly without having to search every time;
 
 3º As a regular user, I want to be able to filter the type of transportation the app shows me,
     so that I am able to search for the information i am looking for in a easier way;
