@@ -1,67 +1,68 @@
-# Relatório de desenvolvimento de _Aplicação de Transporte_
+# Development Report of _Transport Application_
 
-Seja bem vindo à página de documentação da nossa _Aplicação de Transporte_!
+Welcome to the documentation page of our _Transport Application_!
 
-Este relatório de desenvolvimento de software, feito de acordo com os requisitos da unidade curricular LEIC-ES-2024-25, fornece ao leitor detalhes importantes sobre a _Aplicação de Transporte_ que estamos a desenvolver, desde uma visão de alto nível até decisões de implementação de baixo nível e está organizado segundo as seguintes atividades.
+This software development report, created in accordance with the requirements of the LEIC-ES-2024-25 course, provides the reader with important details about the _Transport Application_ we are developing, from a high-level overview to low-level implementation decisions. It is organized according to the following activities.
 
-* [Modelo de Negócio](#Modelo-de-Negócio) 
-  * [Visão de Produto](#Visão-de-Produto)
-  * [Funcionalidades e Suposições](#Funcionalidades-e-Suposições)
+* [Bussiness Modeling](#Modelo-de-Negócio) 
+  * [Product Vision](#Product-Vision)
+  * [Functionalities and Assumptions](#Functionalities-and-Assumptions)
   * [Elevator Pitch](#Elevator-pitch)
-* [Requerimentos](#Requerimentos)
+* [Requirements](#Requirements)
   * [User stories](#User-stories)
-  * [Modelo de Domínio](#Modelo-de-Domínio)
-* [Arquitetura e Design](#Arquitetura-e-Design)
-  * [Arquitetura Lógica](#Arquitetura-Lógica)
-  * [Arquitetura Física](#Arquitetura-Física)
-  * [Protótipo Vertical](#Protótipo-Vertical)
-* [Gestão do Projeto](#Gestão-do-Projeto)
+  * [Domain Model](#Domain-Model)
+* [Architecture and Design](#Architecture-and-Design)
+  * [Logical Architecture](#Logical-Architecture)
+  * [Physical Architecture](#Physical-Architecture)
+  * [Vertical Prototype](#Vertical-Prototype)
+* [Project Management](#Project-Management)
   * [Sprint 0](#Sprint-0)
   * [Sprint 1](#Sprint-1)
   * [Sprint 2](#Sprint-2)
   * [Sprint 3](#Sprint-3)
   * [Sprint 4](#Sprint-4)
-  * [Lançamento Final](#Lançamento-Final)
+  * [Final Release](#Final-Release)
 
-Se necessário, contactem-nos através dos meios fornecidos abaixo!
+If necessary, contact us through the means provided bellow!
 
-Obrigado!
+Thank you!
 
-* Nome: Gonçalo Diogo Gomes França; Email: up202305533@g.uporto.pt
-* Nome: Gustavo Luís Almeida Geraço Lourenço; Email: up202306578@g.uporto.pt
-* Nome: José Eduardo de Oliveira Silveira; Email: up202200040@g.uporto.pt
-* Nome: Tomás Silva Sousa; Email: up202303524@g.uporto.pt
+* Name: Gonçalo Diogo Gomes França; Email: up202305533@g.uporto.pt
+* Name: Gustavo Luís Almeida Geraço Lourenço; Email: up202306578@g.uporto.pt
+* Name: José Eduardo de Oliveira Silveira; Email: up202200040@g.uporto.pt
+* Name: Joyce Offman da Costa; Email: up202209734@g.uporto.pt
+* Name: Tomás Silva Sousa; Email: up202303524@g.uporto.pt
 
 ---
-## Modelo de Negócio
+## Bussiness Modeling
 
-Um modelo de negócio na área de desenvolvimento de software envolve definir a visão do produto, perceber e identificar lacunas de mercado, alinhá-las com as expectativas dos utilizadores e definir bases para um planeamento estratégico e execução eficientes.
+A business model in the field of software development involves defining the product vision, identifying market gaps, aligning them with user expectations, and establishing the foundations for efficient strategic planning and execution.
 
-### Visão de Produto
+### Product Vision
 
-O nosso objetivo, com esta aplicação, é desenvolver e oferecer ao utilizador uma plataforma que facilite o acesso a métodos de transporte público, com uma interface simples e "user-friendly" que torne a experiência de lidar com este tipo de transportes mais agradável!
+Our goal with this application is to develop and provide users with a platform that facilitates access to public transportation methods, with a simple and user-friendly interface that makes the experience of using these transport services more enjoyable!
 
-### Funcionalidades e Suposições
+### Features and Assumptions
 
-Sistema de filtragem - Este sistema permitirá ao utilizador indicar onde se encontra, o destino até onde se pretende deslocar e os seus meios de transporte prediletos;
+Filtering system – This system will allow users to specify their current location, their desired destination, and their preferred means of transport.
 
-Disponibilização de horários - Com base na filtragem realizada pela funcionalidade anterior, a aplicação disponibiliza os horários dos transportes e os pontos de acesso a esses transportes; Eventualmente podemos também disponibilizar o trajeto desses meios de transporte;
+Schedule availability – Based on the filtering performed by the previous feature, the application provides transport schedules and access points to these transport services. Eventually, we may also offer the routes of these transport options.
 
-Supomos que, para conseguirmos implementar estas funcionalidades, será necessário utilizar algumas API's open-source, sobre as quais ainda não pesquisamos!
+We assume that, in order to implement these features, it will be necessary to use some open-source APIs, which we have not yet researched!
 
 ### Elevator Pitch
 
-Já imaginou nunca mais perder tempo à procura de horários de transportes e os seus pontos de acesso. A nossa aplicação vem para revolucionar a forma como abordamos estes meios, concentrando os mais diversos transportes numa só interface e oferecendo um sistema prático de filtragem: basta inserir o seu ponto de partida, o destino onde pretende chegar e os seus meios de transporte preferidos, e nós mostramos os melhores horários e os pontos de acesso mais próximos, e nós tratamos do resto!
+Have you ever imagined never wasting time looking for transport schedules and access points again? Our app is here to revolutionize the way we approach transportation by bringing together various transport options into a single interface and offering a practical filtering system. Simply enter your starting point, your desired destination, and your preferred means of transport, and we will show you the best schedules and the nearest access points!
 
-Quer queira melhorar a sua rotina ou simplesmente encontrar a opção mais cómoda para o transportar, nós tratamos de encontrar a melhor opção para si!
+Whether you want to improve your daily routine or simply find the most convenient option to get around, we take care of finding the best solution for you!
 
-Ficou interessado? Então comece já hoje a utilizar a nossa aplicação!
+Interested? Start using our app today!
 
-## Requerimentos
+## Requirements
 
 ### User Stories
 
-1º As a user ,I want to check the schedule of my transport, so that I can arrive in time;
+1º As a user, I want to check the schedule of my transport, so that I can arrive in time;
 
 2º As a regular user, I want to save the schedules and transports that I frequently use, so that I can access them quickly without having to search every time;
 
@@ -76,17 +77,17 @@ Ficou interessado? Então comece já hoje a utilizar a nossa aplicação!
 
 7º As a user, I want to create an account, so that I can synchronize the app across all my devices;
 
-### Modelo de Domínio
+### Domain Model
 
-## Arquitetura e Design
+## Architecture and Design
 
-### Arquitetura Lógica
+### Logical Architecture
 
-### Arquitetura Física
+### Physical Architecture
 
-### Protótipo Vertical
+### Vertical Prototype
 
-## Gestão do Projeto
+## Project Management
 
 ### Sprint 0
 
@@ -98,4 +99,4 @@ Ficou interessado? Então comece já hoje a utilizar a nossa aplicação!
 
 ### Sprint 4
 
-### Lançamento Final
+### Final Release
