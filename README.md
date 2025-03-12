@@ -1,8 +1,8 @@
-# Development Report of _Transport Application_
+# Development Report of _Way2Go_
 
-Welcome to the documentation page of our _Transport Application_!
+Welcome to the documentation page of our _Way2Go_!
 
-This software development report, created in accordance with the requirements of the LEIC-ES-2024-25 course, provides the reader with important details about the _Transport Application_ we are developing, from a high-level overview to low-level implementation decisions. It is organized according to the following activities.
+This software development report, created in accordance with the requirements of the LEIC-ES-2024-25 course, provides the reader with important details about the _Way2Go_ we are developing, from a high-level overview to low-level implementation decisions. It is organized according to the following activities.
 
 * [Bussiness Modeling](#Modelo-de-Negócio) 
   * [Product Vision](#Product-Vision)
