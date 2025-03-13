@@ -66,12 +66,11 @@ Interested? Start using our app today!
 
 2º As a regular user, I want to save the schedules and transports that I frequently use, so that I can access them quickly without having to search every time;
 
-3º As a regular user, I want to be able to filter the type of transportation the app shows me,
-    so that I am able to search for the information i am looking for in a easier way;
+3º As a regular user, I want to be able to filter the type of transportation the app shows me, so that I am able to search for the information i am looking for in a easier way;
 
 4º As a user, I want to see the traffic, so that I can choose the best transport for my needs;
 
-5º As a user, I want to be able to view in real time my transport, so that I can better manage my time;
+5º As a user, I want to be able to view in real time my transport, so that I can manage my time better;
 
 6º As a user, I want to be able to plan my ride, so that I know the fastest way to get to my destination;
 
