@@ -1,0 +1,20 @@
+{
+  "buildFiles": [
+    "/home/gustavo-louren-o/Development/flutter/packages/flutter_tools/gradle/src/main/groovy/CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "/home/gustavo-louren-o/Android/Sdk/cmake/3.22.1/bin/ninja",
+      "-C",
+      "/home/gustavo-louren-o/Desktop/FEUP/2ano/ES/Flutter/Prototype_1/flutter_application_1/android/app/.cxx/Debug/482z4p1x/x86_64",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "/home/gustavo-louren-o/Android/Sdk/cmake/3.22.1/bin/ninja",
+    "-C",
+    "/home/gustavo-louren-o/Desktop/FEUP/2ano/ES/Flutter/Prototype_1/flutter_application_1/android/app/.cxx/Debug/482z4p1x/x86_64",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {}
+}
