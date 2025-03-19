@@ -82,6 +82,14 @@ Interested? Start using our app today!
 
 ### Logical Architecture
 
+The application's logical structure is outlined below and is divided into two main sections: one focusing on the app and its features, and the other detailing the external services that will be utilized to fetch and manage public transport data. 
+
+In the external services section, the app will integrate **OpenStreetMap** to enable users to visualize bus stops, metro stations, and other relevant locations on demand. Additionally, **GTFS (General Transit Feed Specification)** will be used to retrieve real-time public transportation data for Porto. Finally, **Firebase** will serve as the backend to manage the dataset and all the information displayed to users, ensuring efficient data handling and seamless user experience.
+
+![image](https://github.com/user-attachments/assets/b49738f9-6db9-4133-b06a-cb51361c3bf1)
+
+
+
 ### Physical Architecture
 
 ### Vertical Prototype
