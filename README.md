@@ -40,7 +40,7 @@ A business model in the field of software development involves defining the prod
 
 ### Product Vision
 
-Our goal with this application is to develop and provide users with a platform that facilitates access to public transportation methods, with a simple and user-friendly interface that makes the experience of using these transport services more enjoyable!
+Our goal with this app is to make navigating public transportation effortless and enjoyable. With a simple and user-friendly interface, we help users find the best transport options quickly, turning every journey into a smooth experience.
 
 ### Features and Assumptions
 
