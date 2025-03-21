@@ -1,2 +1,0 @@
-/home/gustavo-louren-o/Desktop/FEUP/2ano/ES/Flutter/Prototype_1/flutter_application_1/android/app/.cxx/Debug/482z4p1x/x86/CMakeFiles/edit_cache.dir
-/home/gustavo-louren-o/Desktop/FEUP/2ano/ES/Flutter/Prototype_1/flutter_application_1/android/app/.cxx/Debug/482z4p1x/x86/CMakeFiles/rebuild_cache.dir
