@@ -18,20 +18,13 @@ class MyApp extends StatelessWidget { //MyApp is a part of StatelessWidget
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider(
-      create: (context) => MyAppState(),
-      child: MaterialApp(
-        title: 'Namer App',
-        theme: ThemeData(
-          useMaterial3: true,
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepOrange),
-        ),
-        home: MyHomePage(),
-      ),
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home:
     );
   }
 }
-
+/*
 //the MyApp state defines the data the app needs
 //to function
 class MyAppState extends ChangeNotifier {
@@ -268,3 +261,4 @@ class FavoritesPage extends StatelessWidget{
     );
   }
 }
+*/
