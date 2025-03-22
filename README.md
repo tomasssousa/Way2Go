@@ -78,6 +78,16 @@ Interested? Start using our app today!
 
 ### Domain Model
 
+The domain of our application is based on the concepts presented below and the relationships established between them.
+
+Based on the filtering system of our application, the **user** can add various types of transport to their favorites, as well as multiple stops where they access these types of transport. The relationship class **Time** consists of the time at which the user usually accesses transports at that certain stop.
+
+The **Stop** class is related not only to the **User** class, as previously mentioned, but also to the **Transport** class, where only one type of transport operates per stop, though a single way of transport may pass through multiple stops. It is also related to the **Line** class, with a **Time** relationship class that represents the time at which a stop is accessed by a transport. Lastly, it is related to the **Timetable** class, as each stop has its own schedules, which may vary based on different days of the week and the different lines that pass through that stop.
+
+The **Line** class is also related to the **Transport** class in the same way that Transport is related to Stop. Additionally, it is related to the **Timetable** class, based on the fact that each timetable corresponds to only one line, but each line can have multiple timetables.
+
+![domainmodel](docs/domainmodel.png)
+
 ## Architecture and Design
 
 ### Logical Architecture
@@ -86,11 +96,13 @@ The application's logical structure is outlined below and is divided into two ma
 
 In the external services section, the app will integrate **OpenStreetMap** to enable users to visualize bus stops, metro stations, and other relevant locations on demand. Additionally, **GTFS (General Transit Feed Specification)** will be used to retrieve real-time public transportation data for Porto. Finally, **Firebase** will serve as the backend to manage the dataset and all the information displayed to users, ensuring efficient data handling and seamless user experience.
 
-![image](https://github.com/user-attachments/assets/b49738f9-6db9-4133-b06a-cb51361c3bf1)
-
-
+![logicalarchitecture](docs/logicalarchitecture.png)
 
 ### Physical Architecture
+
+In the leftmost block we have the application and the platform in which it will run. The upper right block is a representation of the external data that our application will be using, accompanied by the language that we believe is more likely to ve used by the various data sources. The final block indicates the ui of our application and its presentation, with the associated language being flutter.
+
+![physicalarchitecture](docs/physicalarchitecture.png)
 
 ### Vertical Prototype
 
