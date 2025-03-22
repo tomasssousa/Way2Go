@@ -107,7 +107,7 @@ In the leftmost block we have the application and the platform in which it will 
 
 ### User Interface Mockups
 To ensure a smooth user experience, we have designed mockups that ilustrate the main screens and functionality of the Way2Go app. These mockups represent the key user interations, helping to vizualize the flow and design before implementation
-![Way2Go](docs/mockups/Way2Go.png)
+![Way2Go](docs/Way2Go.png)
 
 ### Vertical Prototype
 
