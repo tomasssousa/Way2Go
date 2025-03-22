@@ -104,7 +104,11 @@ In the leftmost block we have the application and the platform in which it will 
 
 ![physicalarchitecture](docs/physicalarchitecture.png)
 
+
+### User Interface Mockups
+
 ### Vertical Prototype
+
 
 ## Project Management
 
