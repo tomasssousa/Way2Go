@@ -107,13 +107,15 @@ In the leftmost block we have the application and the platform in which it will 
 
 ### User Interface Mockups
 To ensure a smooth user experience, we have designed mockups that ilustrate the main screens and functionality of the Way2Go app. These mockups represent the key user interations, helping to vizualize the flow and design before implementation.
-
-
+Scope of the prototype
+The prototype will implement : A simple UI for users to input their starting point and destination, a basic filtring system to choose transport type( bus, metro,etc), integration with OpenStreetMap to display stops on map, fetching static transport 
 
 ![Way2Go](docs/Way2go.png)
 
 ### Vertical Prototype
-
+A Vertical Prototype is a functional slice of the system that coveres all layers, from UI to backend, demostrating a core feature of application. For Way2Go, the Vertical Prototype will focus on searching for transport schedules and vizualizing stops.
+Scope of the prototype 
+simple UI for users to input their starting point and destination a basic filtering system to choose tranport type (bus, metro, etc), Integration with OpenStreetMap to display stops on a map,Fetching static transport schedule data (GTFS integration in a later stage). Firebase backend to store user preferences (e.g., favorite routes).
 
 ## Project Management
 
