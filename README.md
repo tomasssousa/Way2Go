@@ -80,11 +80,13 @@ Interested? Start using our app today!
 
 The domain of our application is based on the concepts presented below and the relationships established between them.
 
-Based on the filtering system of our application, the **user** can add various types of transport to their favorites, as well as multiple stops where they access these types of transport. The relationship class **Time** consists of the time at which the user usually accesses transports at that certain stop.
+Based on the filtering system of our application, the **user** can add various stops to their favorites. The relationship class **Time** consists of the time at which the user usually accesses transports at that certain stop.
 
 The **Stop** class is related not only to the **User** class, as previously mentioned, but also to the **Transport** class, where only one type of transport operates per stop, though a single way of transport may pass through multiple stops. It is also related to the **Line** class, with a **Time** relationship class that represents the time at which a stop is accessed by a transport. Lastly, it is related to the **Timetable** class, as each stop has its own schedules, which may vary based on different days of the week and the different lines that pass through that stop.
 
-The **Line** class is also related to the **Transport** class in the same way that Transport is related to Stop. Additionally, it is related to the **Timetable** class, based on the fact that each timetable corresponds to only one line, but each line can have multiple timetables.
+The **Line** class is also related to the **Transport** class in the same way that **Transport** is related to **Stop**. Additionally, it is related to the **Timetable** class, based on the fact that each timetable corresponds to only one line, but each line can have multiple timetables.
+
+The **Timetable** class has "times" as an atribute, based on the fact that a timetable is made out of multiple times.
 
 ![domainmodel](docs/domainmodel.png)
 
