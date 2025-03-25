@@ -1,5 +1,6 @@
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter/material.dart';
+import '../ui/widgets/map.dart';
 
 class SchedulePage extends StatefulWidget{
   const SchedulePage({super.key});
@@ -29,13 +30,14 @@ class _SchedulePageState extends State<SchedulePage>{
           ),
         ),
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const SizedBox(height: 20,),
+            //const SizedBox(height: 20,),
             _initialTitle(),
-            const SizedBox(height: 20,),
+            //const SizedBox(height: 20,),
             _searchField(),
-            const SizedBox(height: 20,),
+            //const SizedBox(height: 20,),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
@@ -55,7 +57,11 @@ class _SchedulePageState extends State<SchedulePage>{
                   ),
                 )
               ],
-            )
+            ),
+            Container(
+              height: 300,
+              child : MapWidget(),
+            ),
           ],
         ),
       )
