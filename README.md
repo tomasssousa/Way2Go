@@ -123,6 +123,12 @@ simple UI for users to input their starting point and destination a basic filter
 
 ### Sprint 0
 
+This Sprint introduced us to various ways of team and project management. We defined the Scrum board and built all the diagrams that describe our app, including mockups, the prototype, and clear user stories that will help us structure our project moving forward.
+
+One of our key strengths in this Sprint was our ability to collaborate effectively and maintain clear communication, ensuring that all team members were aligned on the project's goals.
+
+However, one area for improvement in the next Sprint is refining our task estimation process. Some tasks took longer than expected, which slightly affected our initial timeline. Moving forward, we should focus on better estimating task complexity and allocating time more efficiently to maintain steady progress.
+
 ### Sprint 1
 
 ### Sprint 2
