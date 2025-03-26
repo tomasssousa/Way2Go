@@ -11,37 +11,25 @@ class MapWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("OpenStreet Map in Flutter"),
-      ),
-      body: Column(
+    return Container(
+      height: 300,
+      child: FlutterMap(
+        options: MapOptions(
+          initialCenter: LatLng(41.15, -0.09),
+          initialZoom: 13.0,
+        ),
         children: [
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: SearchBarWidget(controller: controller),
+          TileLayer(
+            urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+            userAgentPackageName: 'com.example.app',
           ),
-          Expanded(
-            child: FlutterMap(
-              options: MapOptions(
-                initialCenter: LatLng(41.15, -0.09),
-                initialZoom: 13.0,
+          RichAttributionWidget(
+            attributions: [
+              TextSourceAttribution(
+                'OpenStreetMap contributors',
+                onTap: () => launchUrl(Uri.parse('https://openstreetmap.org/copyright')),
               ),
-              children: [
-                TileLayer(
-                  urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                  userAgentPackageName: 'com.example.app',
-                ),
-                RichAttributionWidget(
-                  attributions: [
-                    TextSourceAttribution(
-                      'OpenStreetMap contributors',
-                      onTap: () => launchUrl(Uri.parse('https://openstreetmap.org/copyright')),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+            ],
           ),
         ],
       ),
