@@ -131,6 +131,10 @@ However, one area for improvement in the next Sprint is refining our task estima
 
 ### Sprint 1
 
+![sprint1backlog](docs/sprint1backlog.jpeg)
+
+Before starting this sprint we worked on its planning. Our main goal was to focus on showing timetables and work on user stories related to that topic. 
+
 ### Sprint 2
 
 ### Sprint 3
