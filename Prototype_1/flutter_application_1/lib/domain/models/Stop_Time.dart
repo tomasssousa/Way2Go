@@ -1,29 +1,41 @@
 import 'Stop.dart';
 
 class Stop_Time {
-  final String tripId;
-  final String arrival_time;
-  final String departure_time;
+  final String tripID;
+  final String arrivalTime;
+  final String departureTime;
   final int stopID;
   final String stopSequence;
-  final String? stop_headsign;
-  final String? pickup_type;
-  final String? dropoff_type;
-  final String? shape_dist_travel;
+  final String? stopHeadsign;
+  final String? pickupType;
+  final String? dropoffType;
+  final String? shapeDistTravel;
 
-  Stop_Time(
-      {required this.tripId,
-      required this.arrival_time,
-      required this.departure_time,
-      required this.stopID,
-      required this.stopSequence,
-      this.stop_headsign,
-      this.pickup_type,
-      this.dropoff_type,
-      this.shape_dist_travel});
+  Stop_Time({
+    required this.tripID,
+    required this.arrivalTime,
+    required this.departureTime,
+    required this.stopID,
+    required this.stopSequence,
+    this.stopHeadsign,
+    this.pickupType,
+    this.dropoffType,
+    this.shapeDistTravel
+  });
 
   Stop findStopbyId(int stopID) {
     return Stop.stopMap[stopID] ??
         (throw Exception('Stop with ID $stopID not found'));
+  }
+
+  // Stop_Time class constructor
+  factory Stop_Time.fromList(List<dynamic> row) {
+    return Stop_Time(
+      tripID: row[0],
+      arrivalTime: row[1],
+      departureTime: row[2],
+      stopID: int.parse(row[3]),
+      stopSequence: row[4],
+    );
   }
 }
