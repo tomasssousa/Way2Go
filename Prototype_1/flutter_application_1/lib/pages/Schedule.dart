@@ -1,6 +1,11 @@
+import 'package:flutter_application_1/domain/models/Stop_Time_Provider.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../ui/widgets/map.dart';
+import '../data/Parser.dart';
+import '../domain/models/Stop_Time.dart';
+import '../domain/models/Stop.dart';
 
 class SchedulePage extends StatefulWidget {
   const SchedulePage({super.key});
@@ -9,141 +14,202 @@ class SchedulePage extends StatefulWidget {
 }
 
 class _SchedulePageState extends State<SchedulePage> {
+  //List<Stop_Time> stopTimes = [];
+  //List<Stop> stops = [];
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadData();
+  }
+
+  Future<void> _loadData() async {
+    try {
+      //load the parsed elements
+      List<Stop_Time> loadedStopTimes =
+          await loadStopTimes('assets/gtfs/stop_times.txt');
+      List<Stop> loadedStops = await loadStops('assets/gtfs/stops.txt');
+
+      final stopTimeProvider =
+          Provider.of<StopTimeProvider>(context, listen: false);
+      for (var stopTime in loadedStopTimes) {
+        stopTimeProvider.addStopTime(stopTime);
+      }
+      //update the state
+      setState(() {
+        isLoading = false;
+      });
+    } catch (e) {
+      //in case of error
+      print('Error loading data : $e');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: appBar(),
       backgroundColor: Color(0xff6D93AE),
-      body: Stack(
-        children: [
-          Container(
-            width: double.infinity,
-            height: double.infinity,
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  Color(0xff6D93AE),
-                  Color(0xff415F74),
-                ],
-              ),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
+      body: isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : Stack(
               children: [
-                const SizedBox(
-                  height: 20,
-                ),
-                _initialTitle(),
-                const SizedBox(
-                  height: 20,
-                ),
-                _searchField(),
-                const SizedBox(
-                  height: 20,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 20),
-                      child: Text(
-                        'Nearest Station',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
-                          shadows: [
-                            Shadow(
-                              blurRadius: 10.0,
-                              color: Color(0xff415F74),
-                              offset: Offset(2.0, 2.0),
-                            ),
-                          ],
-                        ),
-                      ),
-                    )
-                  ],
-                ),
                 Container(
-                  height: 250,
-                  child: MapWidget(),
-                ),
-              ],
-            ),
-          ),
-          DraggableScrollableSheet(
-              //where we will implement the screen with the stops
-              initialChildSize: 0.15,
-              minChildSize: 0.1,
-              maxChildSize: 0.8,
-              builder: (context, scrollController) {
-                return Container(
-                  //the container with the bus stops
+                  width: double.infinity,
+                  height: double.infinity,
                   decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius:
-                        BorderRadius.vertical(top: Radius.circular(25)),
-                    boxShadow: [
-                      BoxShadow(color: Colors.black12, blurRadius: 10)
-                    ],
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [
+                        Color(0xff6D93AE),
+                        Color(0xff415F74),
+                      ],
+                    ),
                   ),
-                  padding: EdgeInsets.all(16),
-                  child: ListView(
-                    controller: scrollController,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Center(
-                        child: Container(
-                          width: 40,
-                          height: 5,
-                          margin: EdgeInsets.only(bottom: 12),
-                          decoration: BoxDecoration(
-                            color: Colors.grey[300],
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
+                      const SizedBox(
+                        height: 20,
                       ),
-                      Text(
-                        "Nearby Buses",
-                        style: TextStyle(
-                            fontSize: 16, fontWeight: FontWeight.bold),
+                      _initialTitle(),
+                      const SizedBox(
+                        height: 20,
                       ),
-                      SizedBox(
-                        height: 8,
+                      _searchField(),
+                      const SizedBox(
+                        height: 20,
                       ),
                       Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
-                          Icon(Icons.location_on, color: Colors.purple),
-                          SizedBox(
-                            width: 4,
-                          ),
-                          Text(
-                            "FEUP",
-                            style: TextStyle(fontSize: 16),
-                          ),
-                          SizedBox(
-                            width: 240,
-                          ),
-                          ElevatedButton(
-                              onPressed: () {},
-                              style: ElevatedButton.styleFrom(
-                                  fixedSize: Size(5, 5),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.zero,
-                                  )),
-                              child: Icon(Icons.settings)),
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 20),
+                            child: Text(
+                              'Nearest Station',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 22,
+                                fontWeight: FontWeight.bold,
+                                shadows: [
+                                  Shadow(
+                                    blurRadius: 10.0,
+                                    color: Color(0xff415F74),
+                                    offset: Offset(2.0, 2.0),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          )
                         ],
                       ),
-                      Divider(),
-                      _busTile("204", "Foz", "5 minutes"),
-                      _busTile("404", "TIC- Campanhã", "12 minutes"),
+                      Container(
+                        height: 250,
+                        child: MapWidget(),
+                      ),
                     ],
                   ),
-                );
-              })
-        ],
-      ),
+                ),
+                DraggableScrollableSheet(
+                    //where we will implement the screen with the stops
+                    initialChildSize: 0.15,
+                    minChildSize: 0.1,
+                    maxChildSize: 0.8,
+                    builder: (context, scrollController) {
+                      return Container(
+                          //the container with the bus stops
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius:
+                                BorderRadius.vertical(top: Radius.circular(25)),
+                            boxShadow: [
+                              BoxShadow(color: Colors.black12, blurRadius: 10)
+                            ],
+                          ),
+                          padding: EdgeInsets.all(16),
+                          child: Consumer<StopTimeProvider>(
+                              builder: (context, stopTimeProvider, child) {
+                            final stopTimes = stopTimeProvider.stopTimes;
+
+                            if (stopTimes.isEmpty) {
+                              return const Center(
+                                child: Text(
+                                  "No buses available",
+                                  style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold),
+                                ),
+                              );
+                            }
+
+                            return ListView.builder(
+                                controller: scrollController,
+                                itemCount: stopTimes.length,
+                                itemBuilder: (context, index) {
+                                  final stopTime = stopTimes[index];
+                                  final stop = stopTime.findStopbyId();
+
+                                  return _busTile(
+                                    stopTime.tripID,
+                                    stop?.stopName ?? "Unknown Stop",
+                                    stopTime.arrivalTime,
+                                  );
+                                }
+
+                                // children: [
+                                //   Center(
+                                //     child: Container(
+                                //       width: 40,
+                                //       height: 5,
+                                //       margin: EdgeInsets.only(bottom: 12),
+                                //       decoration: BoxDecoration(
+                                //         color: Colors.grey[300],
+                                //         borderRadius: BorderRadius.circular(10),
+                                //       ),
+                                //     ),
+                                //   ),
+                                //   Text(
+                                //     "Nearby Buses",
+                                //     style: TextStyle(
+                                //         fontSize: 16, fontWeight: FontWeight.bold),
+                                //   ),
+                                //   SizedBox(
+                                //     height: 8,
+                                //   ),
+                                //   Row(
+                                //     children: [
+                                //       Icon(Icons.location_on, color: Colors.purple),
+                                //       SizedBox(
+                                //         width: 4,
+                                //       ),
+                                //       Text(
+                                //         "FEUP",
+                                //         style: TextStyle(fontSize: 16),
+                                //       ),
+                                //       SizedBox(
+                                //         width: 240,
+                                //       ),
+                                //       ElevatedButton(
+                                //           onPressed: () {},
+                                //           style: ElevatedButton.styleFrom(
+                                //               fixedSize: Size(5, 5),
+                                //               shape: RoundedRectangleBorder(
+                                //                 borderRadius: BorderRadius.zero,
+                                //               )),
+                                //           child: Icon(Icons.settings)),
+                                //     ],
+                                //   ),
+                                //   Divider(),
+                                //   _busTile("204", "Foz", "5 minutes"),
+                                //   _busTile("404", "TIC- Campanhã", "12 minutes"),
+                                // ],
+                                );
+                          }));
+                    })
+              ],
+            ),
     );
   }
 
@@ -264,7 +330,7 @@ class _SchedulePageState extends State<SchedulePage> {
           Container(
             padding: EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: number == "204" ? Colors.deepPurple : Colors.teal,
+              color: Colors.deepPurple,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(
