@@ -28,7 +28,7 @@ class _SchedulePageState extends State<SchedulePage> {
     try {
       //load the parsed elements
       List<Stop_Time> loadedStopTimes =
-          await loadStopTimes('assets/gtfs/stop_times.txt');
+          await loadStopTimes('assets/gtfs/stop_times2.txt');
       List<Stop> loadedStops = await loadStops('assets/gtfs/stops.txt');
 
       final stopTimeProvider =

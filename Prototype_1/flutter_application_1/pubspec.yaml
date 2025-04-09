@@ -74,6 +74,7 @@ flutter:
     - assets/gtfs/routes.txt
     - assets/gtfs/shapes.txt
     - assets/gtfs/stop_times.txt
+    - assets/gtfs/stop_times2.txt
     - assets/gtfs/stops.txt
     - assets/gtfs/trips.txt
 
