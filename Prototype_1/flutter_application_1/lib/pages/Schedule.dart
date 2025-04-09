@@ -122,9 +122,7 @@ class _SchedulePageState extends State<SchedulePage> {
                             "FEUP",
                             style: TextStyle(fontSize: 16),
                           ),
-                          SizedBox(
-                            width: 240,
-                          ),
+                          Spacer(),
                           ElevatedButton(
                               onPressed: () {},
                               style: ElevatedButton.styleFrom(
