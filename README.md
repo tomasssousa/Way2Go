@@ -131,14 +131,50 @@ However, one area for improvement in the next Sprint is refining our task estima
 
 ### Sprint 1
 
-![sprint1backlog](docs/sprint1backlog.jpeg)
+This was our backlog at the beggining of sprint 1.
+
+![sprint1begginingbacklog](docs/sprint1begginingbacklog.jpeg)
 
 Before starting this sprint we worked on its planning. Our main goal was to focus on showing timetables and work on user stories related to that topic. 
 
+Sprint Review: We finished the API implementation and the parsing of the data given by the API. We didn't have time to display that data nor to save the schedules as favourites. 
+
+What to improve: Communication, flutter skills, estimation.
+
+This was our backlog at the end of sprint 1.
+
+![sprint1endingbacklog](docs/sprint1endingbacklog.png)
+
 ### Sprint 2
+
+This was our backlog at the beggining of sprint 2.
+
+![sprint2begginingbacklog](docs/sprint2begginingbacklog.png)
+
+Before starting this sprint we worked on its planning. Our main goal was to focus on finishing what we didn't do in the previous sprint, filtering system and work on user stories related to those topics. 
+
+Sprint Review:
+
+What to improve:
+
+This was our backlog at the end of sprint 2.
+
+![sprint2endingbacklog]()
 
 ### Sprint 3
 
 ### Sprint 4
 
 ### Final Release
+
+## Sprint Retrospectives
+
+### Sprint 0
+
+### Sprint 1
+
+### Sprint 2
+
+### Sprint 3
+
+### Sprint 4
