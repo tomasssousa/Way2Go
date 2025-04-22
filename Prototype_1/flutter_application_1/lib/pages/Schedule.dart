@@ -1,5 +1,6 @@
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter/material.dart';
+import '../ui/widgets/AppBar.dart';
 import '../ui/widgets/map.dart';
 
 class SchedulePage extends StatefulWidget {
@@ -9,10 +10,28 @@ class SchedulePage extends StatefulWidget {
 }
 
 class _SchedulePageState extends State<SchedulePage> {
+  int _currentIndex = 0; // set the default index for the Schedule page
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: appBar(),
+      appBar: commonAppBar(
+        title: 'Hi Gustavo!',
+        onLeadingTap: () {},
+        leadingIconPath: 'assets/icons/person.svg',
+        actions: [
+          IconButton(
+            onPressed: () {
+              // Handle notifications icon tap
+            },
+            icon: SvgPicture.asset(
+              'assets/icons/bell.svg',
+              height: 20,
+              width: 20,
+            ),
+            tooltip: 'Notifications',
+          ),
+        ],
+      ),
       backgroundColor: Color(0xff6D93AE),
       body: Stack(
         children: [
@@ -142,6 +161,21 @@ class _SchedulePageState extends State<SchedulePage> {
               })
         ],
       ),
+      bottomNavigationBar: commonBottomNavigationBar(
+          currentIndex: _currentIndex,
+          onTap: (index) {
+            setState(() {
+              _currentIndex = index;
+            });
+
+            if (index == 0) {
+              Navigator.pushReplacementNamed(context, '/home');
+            } else if (index == 1) {
+              Navigator.pushReplacementNamed(context, '/location');
+            } else if (index == 2) {
+              Navigator.pushReplacementNamed(context, '/favorites');
+            }
+          }),
     );
   }
 
