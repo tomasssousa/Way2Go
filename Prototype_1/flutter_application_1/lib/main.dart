@@ -36,7 +36,6 @@ class MyApp extends StatelessWidget {
         '/schedule': (context) => const SchedulePage(),
         '/favorites': (context) => const FavoritesPage(), // Add this route
       },
-      home: HomePage(),
     );
   }
 }
