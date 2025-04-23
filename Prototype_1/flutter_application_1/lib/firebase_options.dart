@@ -65,5 +65,4 @@ class DefaultFirebaseOptions {
     storageBucket: 'transport-89df6.firebasestorage.app',
     iosBundleId: 'com.example.flutterApplication1',
   );
-
 }
