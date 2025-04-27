@@ -3,6 +3,11 @@ import 'package:flutter/material.dart';
 import '../ui/widgets/AppBar.dart';
 import '../ui/widgets/map.dart';
 import 'package:provider/provider.dart';
+import 'package:Way2Go/domain/models/Stop.dart';
+import 'package:Way2Go/domain/models/FilteredStopTimeProvider.dart';
+import 'package:Way2Go/domain/models/Stop_Time.dart';
+import 'package:Way2Go/domain/models/Stop_Time_provider.dart';
+import 'package:Way2Go/data/Parser.dart';
 
 class SchedulePage extends StatefulWidget {
   const SchedulePage({super.key});
@@ -12,6 +17,42 @@ class SchedulePage extends StatefulWidget {
 
 class _SchedulePageState extends State<SchedulePage> {
   int _currentIndex = 0; // set the default index for the Schedule page
+  late List<Stop> stops;
+  late List<Stop_Time> stopTimes;
+
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadData();
+  }
+
+  Future<void> _loadData() async {
+    try {
+      // Load stops and stop times
+      stops = await loadStops('assets/gtfs/stops.txt');
+      stopTimes = await loadStopTimes('assets/gtfs/stop_times.txt');
+
+      for (var stop in stops) {
+        Stop.addStop(stop);
+      }
+
+      // Add stop times to the provider
+      final stopTimeProvider =
+          Provider.of<StopTimeProvider>(context, listen: false);
+      stopTimeProvider.setStopTimes(stopTimes);
+
+      // Update the state to indicate loading is complete
+      setState(() {
+        isLoading = false;
+      });
+    } catch (e) {
+      // Handle errors
+      print('Error loading data: $e');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -99,6 +140,8 @@ class _SchedulePageState extends State<SchedulePage> {
               minChildSize: 0.1,
               maxChildSize: 0.8,
               builder: (context, scrollController) {
+                final filteredStopTimes =
+                    context.watch<FilteredStopTimeProvider>().filteredStopTimes;
                 return Container(
                   //the container with the bus stops
                   decoration: BoxDecoration(
@@ -110,8 +153,8 @@ class _SchedulePageState extends State<SchedulePage> {
                     ],
                   ),
                   padding: EdgeInsets.all(16),
-                  child: ListView(
-                    controller: scrollController,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Center(
                         child: Container(
@@ -154,8 +197,24 @@ class _SchedulePageState extends State<SchedulePage> {
                         ],
                       ),
                       Divider(),
+                      Expanded(
+                        child: ListView.builder(
+                          controller: scrollController,
+                          itemCount: filteredStopTimes.length,
+                          itemBuilder: (context, index) {
+                            final stopTime = filteredStopTimes[index];
+                            return _busTile(
+                              stopTime.tripID,
+                              "Destination placeholder", // Replace with actual destination if available
+                              stopTime.arrivalTime,
+                            );
+                          },
+                        ),
+                      ),
+                      /*
                       _busTile("204", "Foz", "5 minutes"),
                       _busTile("404", "TIC- Campanhã", "12 minutes"),
+                      */
                     ],
                   ),
                 );
@@ -181,6 +240,7 @@ class _SchedulePageState extends State<SchedulePage> {
   }
 
   Container _searchField() {
+    final TextEditingController searchController = TextEditingController();
     return Container(
       margin: EdgeInsets.only(left: 20, right: 20),
       decoration: BoxDecoration(boxShadow: [
@@ -190,6 +250,27 @@ class _SchedulePageState extends State<SchedulePage> {
             spreadRadius: 0.0),
       ]),
       child: TextField(
+        controller: searchController,
+        onSubmitted: (value) {
+          //Find the stop ID by name
+          Stop stop = Stop.defaultStop(); // Create an instance of Stop
+          int? stopID = stop.getStopIDByName(value);
+
+          if (stopID != null) {
+            //filter stop times
+            Stop_Time stopTime = Stop_Time.defaultStopTime();
+            List<Stop_Time> filteredStopTimes =
+                stopTime.filterStopTimesByStopID(
+                    context.read<FilteredStopTimeProvider>().filteredStopTimes,
+                    stopID);
+
+            context
+                .read<FilteredStopTimeProvider>()
+                .setFilteredStopTimes(filteredStopTimes);
+          } else {
+            context.read<FilteredStopTimeProvider>().clearFilteredStopTimes();
+          }
+        },
         decoration: InputDecoration(
             filled: true,
             fillColor: Colors.white,

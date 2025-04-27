@@ -2,9 +2,17 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:Way2Go/firebase_options.dart';
 import 'package:Way2Go/pages/Schedule.dart';
+import 'package:provider/provider.dart';
 import 'ui/widgets/map.dart';
 import 'package:Way2Go/pages/Home.dart';
 import 'package:Way2Go/pages/Favorites.dart';
+import 'package:Way2Go/domain/models/FilteredStopTimeProvider.dart';
+import 'package:Way2Go/domain/models/Stop.dart';
+import 'package:Way2Go/domain/models/Stop_Time.dart';
+import 'package:Way2Go/domain/models/Stop_Time_provider.dart';
+
+List<Stop> allStops = [];
+List<Stop_Time> allStopTimes = [];
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,21 +29,28 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Way2Go',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color.fromARGB(255, 46, 107, 183)),
-        useMaterial3: true,
-        fontFamily: 'Poppins',
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => FilteredStopTimeProvider()),
+        ChangeNotifierProvider(
+            create: (_) => StopTimeProvider()), //register the provider
+      ],
+      child: MaterialApp(
+        title: 'Way2Go',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(
+              seedColor: const Color.fromARGB(255, 46, 107, 183)),
+          useMaterial3: true,
+          fontFamily: 'Poppins',
+        ),
+        initialRoute: '/home', // Set the initial route
+        routes: {
+          '/home': (context) => const HomePage(),
+          '/schedule': (context) => const SchedulePage(),
+          '/favorites': (context) => const FavoritesPage(), // Add this route
+        },
       ),
-      initialRoute: '/home', // Set the initial route
-      routes: {
-        '/home': (context) => const HomePage(),
-        '/schedule': (context) => const SchedulePage(),
-        '/favorites': (context) => const FavoritesPage(), // Add this route
-      },
     );
   }
 }

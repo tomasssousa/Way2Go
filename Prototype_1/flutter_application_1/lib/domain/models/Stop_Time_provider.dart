@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../models/Stop_Time.dart';
 
 class StopTimeProvider extends ChangeNotifier {
-  final List<Stop_Time> _stopTimes = [];
+  List<Stop_Time> _stopTimes = [];
 
   List<Stop_Time> get stopTimes => List.unmodifiable(_stopTimes);
 
@@ -22,6 +22,10 @@ class StopTimeProvider extends ChangeNotifier {
     } catch (e) {
       return null;
     }
+  }
+
+  void setStopTimes(List<Stop_Time> stopTimes) {
+    _stopTimes = stopTimes;
   }
 
   void updateStopTime(String tripID, Stop_Time updatedStopTime) {
