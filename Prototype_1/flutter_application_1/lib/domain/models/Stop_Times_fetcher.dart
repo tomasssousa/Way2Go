@@ -1,0 +1,34 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+class StopTimesFetcher {
+  final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+
+  Future<List<Map<String, dynamic>>> fetchStopTimes() async {
+    try {
+      QuerySnapshot querySnapshot =
+          await _firestore.collection('stop_times').get();
+      return querySnapshot.docs
+          .map((doc) => doc.data() as Map<String, dynamic>)
+          .toList();
+    } catch (e) {
+      print('Error fetching stop times: $e');
+      return [];
+    }
+  }
+
+  Future<List<Map<String, dynamic>>> fetchStopTimesByStopId(int stop_id) async {
+    try {
+      QuerySnapshot querySnapshot = await _firestore
+          .collection('stop_times')
+          .where('stop_id', isEqualTo: stop_id)
+          .get();
+
+      return querySnapshot.docs
+          .map((doc) => doc.data() as Map<String, dynamic>)
+          .toList();
+    } catch (e) {
+      print('Error fetching stop times by stop id');
+      return [];
+    }
+  }
+}

@@ -3,8 +3,8 @@ class Stop {
   final String? stopCode;
   final String stopName;
   final String? stopDesc;
-  final String stopLat;
-  final String stopLon;
+  final double stopLat;
+  final double stopLon;
   final String zoneID;
 
   static Map<int, Stop> stopMap = {};
@@ -26,8 +26,8 @@ class Stop {
   String? getStopCode() => this.stopCode;
   String getStopName() => this.stopName;
   String? getStopDesc() => this.stopDesc;
-  String getStopLat() => this.stopLat;
-  String getStopLon() => this.stopLon;
+  double getStopLat() => this.stopLat;
+  double getStopLon() => this.stopLon;
   String getZoneID() => this.zoneID;
 
   int? getStopIDByName(String stopName) {
@@ -46,8 +46,8 @@ class Stop {
         stopCode = null,
         stopName = 'Default Stop',
         stopDesc = null,
-        stopLat = '0.0',
-        stopLon = '0.0',
+        stopLat = 0.0,
+        stopLon = 0.0,
         zoneID = 'Default Zone';
 
   // Stop Class constructor

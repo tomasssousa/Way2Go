@@ -5,7 +5,7 @@ class Stop_Time {
   final String arrivalTime;
   final String departureTime;
   final int stopID;
-  final String stopSequence;
+  final int stopSequence;
   final String? stopHeadsign;
   final String? pickupType;
   final String? dropoffType;
@@ -37,7 +37,7 @@ class Stop_Time {
         arrivalTime = '00:00:00',
         departureTime = '00:00:00',
         stopID = 0,
-        stopSequence = '0',
+        stopSequence = 0,
         stopHeadsign = null,
         pickupType = null,
         dropoffType = null,

@@ -8,6 +8,8 @@ import 'package:Way2Go/domain/models/FilteredStopTimeProvider.dart';
 import 'package:Way2Go/domain/models/Stop_Time.dart';
 import 'package:Way2Go/domain/models/Stop_Time_provider.dart';
 import 'package:Way2Go/data/Parser.dart';
+import 'package:Way2Go/domain/models/Stop_Times_fetcher.dart';
+import 'package:Way2Go/data/Stops_fetcher.dart';
 
 class SchedulePage extends StatefulWidget {
   const SchedulePage({super.key});
@@ -17,10 +19,33 @@ class SchedulePage extends StatefulWidget {
 
 class _SchedulePageState extends State<SchedulePage> {
   int _currentIndex = 0; // set the default index for the Schedule page
-  late List<Stop> stops;
-  late List<Stop_Time> stopTimes;
+  late List<Stop> stops; //stop list
+  late List<Stop_Time> stopTimes; //Stop_Time list
+  final StopTimesFetcher _stopTimesFetcher =
+      StopTimesFetcher(); //an instance of the StopTimesFetcher!
+  final StopsFetcher _stopsFetcher = StopsFetcher();
+
+  final TextEditingController searchController = TextEditingController();
 
   bool isLoading = true;
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
+
+  bool checkNumber(String input) {
+    int? number = int.tryParse(input);
+
+    if (number != null) {
+      if (number % 2 == 0) {
+        return true;
+      }
+      return false;
+    }
+    return false; // Default return value if input is not a number
+  }
 
   @override
   void initState() {
@@ -29,13 +54,64 @@ class _SchedulePageState extends State<SchedulePage> {
   }
 
   Future<void> _loadData() async {
+    //main function to load the required data
     try {
-      // Load stops and stop times
-      stops = await loadStops('assets/gtfs/stops.txt');
-      stopTimes = await loadStopTimes('assets/gtfs/stop_times.txt');
+      final stopData = await _stopsFetcher.fetchStops();
+
+      stops = stopData.map((data) {
+        return Stop(
+          stopID: data['stop_id'],
+          stopLat: data['stop_lat'],
+          stopLon: data['stop_lon'],
+          stopName: data['stop_name'],
+          stopCode: data['stop_code'],
+          stopDesc: data['stop_desc'],
+          zoneID: data['zone_id'],
+        );
+      }).toList();
+
+      // Debug message for stops
+      print('Loaded ${stops.length} stops');
+      if (stops.isEmpty) {
+        print('No stops were loaded. Check the stops.txt file or fetch logic.');
+      }
 
       for (var stop in stops) {
         Stop.addStop(stop);
+      }
+      print('stopMap contains ${Stop.stopMap.length}');
+
+      /*
+      // Load stops and stop times
+      stops = await loadStops('assets/gtfs/stops.txt');
+      print('Loaded ${stops.length} stops');
+      for (var stop in stops) {
+        Stop.addStop(stop);
+      }
+      */
+
+      //Fetch stop times from Firebase
+      final stoptimesData = await _stopTimesFetcher.fetchStopTimes();
+
+      stopTimes = stoptimesData.map((data) {
+        return Stop_Time(
+          tripID: data['trip_id'],
+          arrivalTime: data['departure_time'],
+          departureTime: data['departure_time'],
+          stopID: data['stop_id'],
+          stopSequence: data['stop_sequence'],
+          stopHeadsign: data['stop_headsign'],
+          pickupType: data['pickup_type'],
+          dropoffType: data['drop_off_type'],
+          shapeDistTravel: data['shape_dist_traveled'],
+        );
+      }).toList();
+
+      // Debug message for stop times
+      print('Loaded ${stopTimes.length} stop times');
+      if (stopTimes.isEmpty) {
+        print(
+            'No stop times were loaded. Check the Firebase data or fetch logic.');
       }
 
       // Add stop times to the provider
@@ -136,12 +212,14 @@ class _SchedulePageState extends State<SchedulePage> {
           ),
           DraggableScrollableSheet(
               //where we will implement the screen with the stops
-              initialChildSize: 0.15,
+              initialChildSize: 0.25,
               minChildSize: 0.1,
               maxChildSize: 0.8,
               builder: (context, scrollController) {
                 final filteredStopTimes =
                     context.watch<FilteredStopTimeProvider>().filteredStopTimes;
+                print(
+                    'Filtered stop times in ScrolllableSheet: ${filteredStopTimes.length}');
                 return Container(
                   //the container with the bus stops
                   decoration: BoxDecoration(
@@ -200,11 +278,12 @@ class _SchedulePageState extends State<SchedulePage> {
                       Expanded(
                         child: ListView.builder(
                           controller: scrollController,
+                          shrinkWrap: true,
                           itemCount: filteredStopTimes.length,
                           itemBuilder: (context, index) {
                             final stopTime = filteredStopTimes[index];
                             return _busTile(
-                              stopTime.tripID,
+                              stopTime.stopID.toString(),
                               "Destination placeholder", // Replace with actual destination if available
                               stopTime.arrivalTime,
                             );
@@ -240,7 +319,6 @@ class _SchedulePageState extends State<SchedulePage> {
   }
 
   Container _searchField() {
-    final TextEditingController searchController = TextEditingController();
     return Container(
       margin: EdgeInsets.only(left: 20, right: 20),
       decoration: BoxDecoration(boxShadow: [
@@ -251,43 +329,66 @@ class _SchedulePageState extends State<SchedulePage> {
       ]),
       child: TextField(
         controller: searchController,
-        onSubmitted: (value) {
+        onSubmitted: (value) async {
           //Find the stop ID by name
+          print('User Submitted: $value');
+
           Stop stop = Stop.defaultStop(); // Create an instance of Stop
           int? stopID = stop.getStopIDByName(value);
 
           if (stopID != null) {
+            print('Stop ID found: $stopID');
             //filter stop times
-            Stop_Time stopTime = Stop_Time.defaultStopTime();
-            List<Stop_Time> filteredStopTimes =
-                stopTime.filterStopTimesByStopID(
-                    context.read<FilteredStopTimeProvider>().filteredStopTimes,
-                    stopID);
+            final stopTimesData =
+                await _stopTimesFetcher.fetchStopTimesByStopId(stopID);
 
+            List<Stop_Time> filteredStopTimes = stopTimesData.map((data) {
+              return Stop_Time(
+                tripID: data['trip_id'],
+                arrivalTime: data['arrival_time'],
+                departureTime: data['departure_time'],
+                stopID: data['stop_id'] is int
+                    ? data['stop_id']
+                    : int.parse(data['stop_id'].toString()),
+                stopSequence: data['stop_sequence'],
+                stopHeadsign: data['stop_headsign'],
+                pickupType: data['pickup_type'],
+                dropoffType: data['drop_off_type'],
+                shapeDistTravel: data['shape_dist_traveled'],
+              );
+            }).toList();
+
+            print(
+                'Filtered stop times: ${filteredStopTimes.length}'); // Debug print
+
+            //now we need to update the provider
             context
                 .read<FilteredStopTimeProvider>()
                 .setFilteredStopTimes(filteredStopTimes);
           } else {
+            print('No stop ID found for name: $value');
             context.read<FilteredStopTimeProvider>().clearFilteredStopTimes();
           }
         },
         decoration: InputDecoration(
-            filled: true,
-            fillColor: Colors.white,
-            contentPadding: EdgeInsets.all(15),
-            hintText: 'Search Route',
-            hintStyle: TextStyle(color: Color(0xff887B7B), fontSize: 14),
-            prefixIcon: Padding(
-              padding: const EdgeInsets.all(12),
-              child: SvgPicture.asset(
-                'assets/icons/Search.svg',
-                width: 15,
-                height: 15,
-              ),
+          filled: true,
+          fillColor: Colors.white,
+          contentPadding: EdgeInsets.all(15),
+          hintText: 'Search Route',
+          hintStyle: TextStyle(color: Color(0xff887B7B), fontSize: 14),
+          prefixIcon: Padding(
+            padding: const EdgeInsets.all(12),
+            child: SvgPicture.asset(
+              'assets/icons/Search.svg',
+              width: 15,
+              height: 15,
             ),
-            border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(15),
-                borderSide: BorderSide.none)),
+          ),
+          border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(15),
+              borderSide: BorderSide.none),
+        ),
+        style: TextStyle(color: Colors.black),
       ),
     );
   }
@@ -366,6 +467,7 @@ class _SchedulePageState extends State<SchedulePage> {
   }
 
   Widget _busTile(String number, String destination, String time) {
+    print('Building bus tile: $number, $destination, $time'); // Debug print
     return Container(
       margin: EdgeInsets.symmetric(vertical: 8),
       padding: EdgeInsets.all(16),
@@ -378,7 +480,8 @@ class _SchedulePageState extends State<SchedulePage> {
           Container(
             padding: EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: number == "204" ? Colors.deepPurple : Colors.teal,
+              color:
+                  checkNumber(number) == true ? Colors.deepPurple : Colors.teal,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Text(

@@ -31,9 +31,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => FilteredStopTimeProvider()),
+        ChangeNotifierProvider(create: (context) => FilteredStopTimeProvider()),
         ChangeNotifierProvider(
-            create: (_) => StopTimeProvider()), //register the provider
+            create: (context) => StopTimeProvider()), //register the provider
       ],
       child: MaterialApp(
         title: 'Way2Go',
