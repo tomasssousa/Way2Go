@@ -3,7 +3,7 @@ class Trip {
   final String service_id;
   final String trip_id;
   final String trip_headsign;
-  final String direction_id;
+  final int direction_id;
   final String? block_id;
   final String shape_id;
 
