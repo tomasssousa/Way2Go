@@ -123,11 +123,9 @@ simple UI for users to input their starting point and destination a basic filter
 
 ### Sprint 0
 
-This Sprint introduced us to various ways of team and project management. We defined the Scrum board and built all the diagrams that describe our app, including mockups, the prototype, and clear user stories that will help us structure our project moving forward.
+This Sprint introduced us to various ways of team and project management. 
 
-One of our key strengths in this Sprint was our ability to collaborate effectively and maintain clear communication, ensuring that all team members were aligned on the project's goals.
-
-However, one area for improvement in the next Sprint is refining our task estimation process. Some tasks took longer than expected, which slightly affected our initial timeline. Moving forward, we should focus on better estimating task complexity and allocating time more efficiently to maintain steady progress.
+Sprint Review: We defined the Scrum board and built all the diagrams that describe our app, including mockups, the prototype, and clear user stories that will help us structure our project moving forward.
 
 ### Sprint 1
 
@@ -138,8 +136,6 @@ This was our backlog at the beggining of sprint 1.
 Before starting this sprint we worked on its planning. Our main goal was to focus on showing timetables and work on user stories related to that topic. 
 
 Sprint Review: We finished the API implementation and the parsing of the data given by the API. We didn't have time to display that data nor to save the schedules as favourites. 
-
-What to improve: Communication, flutter skills, estimation.
 
 This was our backlog at the end of sprint 1.
 
@@ -153,9 +149,7 @@ This was our backlog at the beggining of sprint 2.
 
 Before starting this sprint we worked on its planning. Our main goal was to focus on finishing what we didn't do in the previous sprint, filtering system and work on user stories related to those topics. 
 
-Sprint Review:
-
-What to improve:
+Sprint Review: We have narrowed down the subsets we work on, determined the queries to access our Firebase database, and worked on displaying the timetables dynamically. We have not yet managed to display the filtered data nor have we managed to save it.
 
 This was our backlog at the end of sprint 2.
 
@@ -163,18 +157,26 @@ This was our backlog at the end of sprint 2.
 
 ### Sprint 3
 
-### Sprint 4
-
 ### Final Release
 
 ## Sprint Retrospectives
 
 ### Sprint 0
 
+One of our key strengths in this Sprint was our ability to collaborate effectively and maintain clear communication, ensuring that all team members were aligned on the project's goals.
+
+However, one area for improvement in the next Sprint is refining our task estimation process. Some tasks took longer than expected, which slightly affected our initial timeline. Moving forward, we should focus on better estimating task complexity and allocating time more efficiently to maintain steady progress.
+
 ### Sprint 1
+
+This sprint didn't go as well as we planned. We got some things done but, due to other tests and projects that we had to work on at the same time, we didn't do as much as we expected on this sprint.
+
+If we had to emphasize some specific points that we need to improve for the next sprint, we think that communication, estimation and flutter skills are the ones that we can actually work on for the next weeks' sprint.
 
 ### Sprint 2
 
-### Sprint 3
+In this sprint, although not perfect, we improved a lot in terms of flutter skills and communication between group members. Tasks were distributed more efficiently from the beginning and, overall, our flutter knowledge got much better, which has helped us a lot in developing our project.
 
-### Sprint 4
+However, our ability to estimate the effort for the time we have available is still not the best. This has been a recurring problem throughout the last sprints and, considering the progress we have made throughout them, we believe that the last sprint will be ideal to demonstrate our progress in this area.
+
+### Sprint 3
