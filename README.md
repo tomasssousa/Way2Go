@@ -153,9 +153,13 @@ Sprint Review: We have narrowed down the subsets we work on, determined the quer
 
 This was our backlog at the end of sprint 2.
 
-![sprint2endingbacklog]()
+![sprint2endingbacklog](docs/sprint2endingbacklog.png)
 
 ### Sprint 3
+
+This was our backlog at the beggining of sprint 3.
+
+![sprint3begginingbacklog](docs/sprint3begginingbacklog.png)
 
 ### Final Release
 
@@ -163,20 +167,26 @@ This was our backlog at the end of sprint 2.
 
 ### Sprint 0
 
-One of our key strengths in this Sprint was our ability to collaborate effectively and maintain clear communication, ensuring that all team members were aligned on the project's goals.
+What went well: Collaborated effectively as a team, maintained clear and consistent communication and ensured all members were aligned with the project’s goals.
 
-However, one area for improvement in the next Sprint is refining our task estimation process. Some tasks took longer than expected, which slightly affected our initial timeline. Moving forward, we should focus on better estimating task complexity and allocating time more efficiently to maintain steady progress.
+What went wrong: Task estimation was not accurate and some tasks took longer than expected, affecting our initial timeline.
+
+What we will do to improve on the next sprints: Refine our task estimation process (break tasks into smaller, more manageable pieces and consider complexity more carefully when estimating time) and allocate time more efficiently to maintain consistent progress.
 
 ### Sprint 1
 
-This sprint didn't go as well as we planned. We got some things done but, due to other tests and projects that we had to work on at the same time, we didn't do as much as we expected on this sprint.
+What went well: Completed some tasks despite a busy academic schedule.
 
-If we had to emphasize some specific points that we need to improve for the next sprint, we think that communication, estimation and flutter skills are the ones that we can actually work on for the next weeks' sprint.
+What went wrong: Did not complete as much as planned due to other tests and projects, communication among team members was not optimal, task estimation issues continued and flutter skills were still lacking.
+
+What we will do to improve on the next sprints: Improve communication through more frequent and focused team check-ins, continue working on Flutter skills by dedicating time to practice and learning and reassess and refine estimation strategies based on our availability and task complexity.
 
 ### Sprint 2
 
-In this sprint, although not perfect, we improved a lot in terms of flutter skills and communication between group members. Tasks were distributed more efficiently from the beginning and, overall, our flutter knowledge got much better, which has helped us a lot in developing our project.
+What went well: Made significant improvements in Flutter development skills, communication between group members improved and tasks were distributed more efficiently and clearly from the start.
 
-However, our ability to estimate the effort for the time we have available is still not the best. This has been a recurring problem throughout the last sprints and, considering the progress we have made throughout them, we believe that the last sprint will be ideal to demonstrate our progress in this area.
+What went wrong: Still struggled with accurately estimating effort based on the time available.
+
+What we will do to improve on the next sprints: Focus on mastering time and effort estimation (use lessons learned from previous sprints and apply improved estimation methods in the final sprint to demonstrate progress).
 
 ### Sprint 3
