@@ -6,10 +6,10 @@ import 'package:provider/provider.dart';
 import 'ui/widgets/map.dart';
 import 'package:Way2Go/pages/Home.dart';
 import 'package:Way2Go/pages/Favorites.dart';
-import 'package:Way2Go/domain/models/FilteredStopTimeProvider.dart';
+import 'package:Way2Go/domain/models/providers/FilteredStopTimeProvider.dart';
 import 'package:Way2Go/domain/models/Stop.dart';
 import 'package:Way2Go/domain/models/Stop_Time.dart';
-import 'package:Way2Go/domain/models/Stop_Time_provider.dart';
+import 'package:Way2Go/domain/models/providers/Stop_Time_provider.dart';
 
 List<Stop> allStops = [];
 List<Stop_Time> allStopTimes = [];

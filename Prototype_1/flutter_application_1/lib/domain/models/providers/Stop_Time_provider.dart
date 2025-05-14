@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../models/Stop_Time.dart';
+import '../Stop_Time.dart';
 
 class StopTimeProvider extends ChangeNotifier {
   List<Stop_Time> _stopTimes = [];
