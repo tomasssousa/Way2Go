@@ -8,7 +8,7 @@ import 'package:Way2Go/domain/models/providers/FilteredStopTimeProvider.dart';
 import 'package:Way2Go/domain/models/Stop_Time.dart';
 import 'package:Way2Go/domain/models/providers/Stop_Time_provider.dart';
 import 'package:Way2Go/data/Parser.dart';
-import 'package:Way2Go/domain/models/Stop_Times_fetcher.dart';
+import 'package:Way2Go/data/Stop_Times_fetcher.dart';
 import 'package:Way2Go/data/Stops_fetcher.dart';
 
 class SchedulePage extends StatefulWidget {
