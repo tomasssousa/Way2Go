@@ -1,6 +1,7 @@
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter/material.dart';
 import 'package:Way2Go/ui/widgets/AppBar.dart';
+import 'package:Way2Go/ui/widgets/AppBar.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});

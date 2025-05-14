@@ -133,7 +133,7 @@ class _SchedulePageState extends State<SchedulePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: commonAppBar(
-        title: 'Hi Gustavo!',
+        title: 'Hi User!',
         onLeadingTap: () {},
         leadingIconPath: 'assets/icons/person.svg',
         actions: [
