@@ -18,6 +18,13 @@ class FavoriteStopTimesProvider extends ChangeNotifier {
     }
   }
 
+  void removeFromFavorites(Stop_Time stop_time) {
+    if (_favoriteStopTimes.contains(stop_time)) {
+      _favoriteStopTimes.remove(stop_time);
+      notifyListeners();
+    }
+  }
+
   void clearFavorites() {
     _favoriteStopTimes = [];
     notifyListeners();
