@@ -28,4 +28,16 @@ class Trip {
       shape_id: row[6],
     );
   }
+
+  factory Trip.fromMap(Map<String, dynamic> map) {
+    return Trip(
+      route_id: map['route_id'],
+      service_id: map['service_id'],
+      trip_id: map['trip_id'],
+      trip_headsign: map['trip_headsign'],
+      direction_id: map['direction_id'],
+      block_id: map['block_id'],
+      shape_id: map['shape_id'],
+    );
+  }
 }

@@ -1,3 +1,4 @@
+import 'package:Way2Go/domain/models/providers/FavoriteStopTimesProvider.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter/material.dart';
 import '../ui/widgets/AppBar.dart';
@@ -7,9 +8,10 @@ import 'package:Way2Go/domain/models/Stop.dart';
 import 'package:Way2Go/domain/models/providers/FilteredStopTimeProvider.dart';
 import 'package:Way2Go/domain/models/Stop_Time.dart';
 import 'package:Way2Go/domain/models/providers/Stop_Time_provider.dart';
-import 'package:Way2Go/data/Parser.dart';
 import 'package:Way2Go/data/Stop_Times_fetcher.dart';
 import 'package:Way2Go/data/Stops_fetcher.dart';
+import 'package:Way2Go/data/Trip_fetcher.dart';
+import 'package:Way2Go/domain/models/Trip.dart';
 
 class SchedulePage extends StatefulWidget {
   const SchedulePage({super.key});
@@ -24,6 +26,7 @@ class _SchedulePageState extends State<SchedulePage> {
   final StopTimesFetcher _stopTimesFetcher =
       StopTimesFetcher(); //an instance of the StopTimesFetcher!
   final StopsFetcher _stopsFetcher = StopsFetcher();
+  final TripsFetcher _tripsFetcher = TripsFetcher();
 
   final TextEditingController searchController = TextEditingController();
 
@@ -45,6 +48,16 @@ class _SchedulePageState extends State<SchedulePage> {
       return false;
     }
     return false; // Default return value if input is not a number
+  }
+
+  Future<String?> getArrivalDest(String trip_id) async {
+    final tripList = await _tripsFetcher.fetchTripsById(trip_id);
+
+    if (tripList.isNotEmpty) {
+      final trip = Trip.fromMap(tripList[0]);
+      return trip.trip_headsign;
+    }
+    return null;
   }
 
   @override
@@ -246,7 +259,7 @@ class _SchedulePageState extends State<SchedulePage> {
                         ),
                       ),
                       Text(
-                        "Nearby Buses",
+                        "Nearby transports",
                         style: TextStyle(
                             fontSize: 16, fontWeight: FontWeight.bold),
                       ),
@@ -282,10 +295,35 @@ class _SchedulePageState extends State<SchedulePage> {
                           itemCount: filteredStopTimes.length,
                           itemBuilder: (context, index) {
                             final stopTime = filteredStopTimes[index];
-                            return _busTile(
-                              stopTime.stopID.toString(),
-                              "Destination placeholder", // Replace with actual destination if available
-                              stopTime.arrivalTime,
+                            String arrivalTimeStr = stopTime.arrivalTime;
+                            List<String> parts = arrivalTimeStr.split(':');
+                            DateTime now = DateTime.now();
+                            DateTime arrivalTime = DateTime(
+                              now.year,
+                              now.month,
+                              now.day,
+                              int.parse(parts[0]),
+                              int.parse(parts[1]),
+                              int.parse(parts[2]),
+                            );
+
+                            Duration diff = arrivalTime.difference(now);
+                            int minutes = diff.inMinutes;
+
+                            if (minutes < 0) {
+                              return const SizedBox.shrink();
+                            }
+                            return FutureBuilder<String?>(
+                              future: getArrivalDest(stopTime.tripID),
+                              builder: (context, snapshot) {
+                                String destination = snapshot.data ?? "Unknown";
+                                return _busTile(
+                                  stopTime,
+                                  stopTime.tripID.toString(),
+                                  destination, // Use fetched destination
+                                  minutes.toString() + " Minutes",
+                                );
+                              },
                             );
                           },
                         ),
@@ -466,7 +504,14 @@ class _SchedulePageState extends State<SchedulePage> {
     );
   }
 
-  Widget _busTile(String number, String destination, String time) {
+  Widget _busTile(
+      Stop_Time stopTime, String number, String destination, String time) {
+    final favoritesProvider =
+        Provider.of<FavoriteStopTimesProvider>(context, listen: false);
+    final isFavorite = context
+        .watch<FavoriteStopTimesProvider>()
+        .favoriteStopTimes
+        .contains(stopTime);
     print('Building bus tile: $number, $destination, $time'); // Debug print
     return Container(
       margin: EdgeInsets.symmetric(vertical: 8),
@@ -514,7 +559,22 @@ class _SchedulePageState extends State<SchedulePage> {
               padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
             ),
             child: Text("View"),
-          )
+          ),
+          IconButton(
+              onPressed: () {
+                if (isFavorite) {
+                  favoritesProvider.removeFromFavorites(stopTime);
+                } else {
+                  favoritesProvider.addtoFavorites(stopTime);
+                }
+              },
+              icon: Icon(
+                isFavorite ? Icons.favorite : Icons.favorite_border,
+                color: Colors.redAccent,
+              )
+
+              /*If the number in the parameter in is the StopTimes favorites, then the heart will be full, if not then it will be just its border! */
+              )
         ],
       ),
     );

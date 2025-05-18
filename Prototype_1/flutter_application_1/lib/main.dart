@@ -10,6 +10,7 @@ import 'package:Way2Go/domain/models/providers/FilteredStopTimeProvider.dart';
 import 'package:Way2Go/domain/models/Stop.dart';
 import 'package:Way2Go/domain/models/Stop_Time.dart';
 import 'package:Way2Go/domain/models/providers/Stop_Time_provider.dart';
+import 'package:Way2Go/domain/models/providers/FavoriteStopTimesProvider.dart';
 
 List<Stop> allStops = [];
 List<Stop_Time> allStopTimes = [];
@@ -34,6 +35,8 @@ class MyApp extends StatelessWidget {
         ChangeNotifierProvider(create: (context) => FilteredStopTimeProvider()),
         ChangeNotifierProvider(
             create: (context) => StopTimeProvider()), //register the provider
+        ChangeNotifierProvider(
+            create: (context) => FavoriteStopTimesProvider()),
       ],
       child: MaterialApp(
         title: 'Way2Go',
