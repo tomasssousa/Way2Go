@@ -2,10 +2,11 @@ import 'package:flutter_svg/svg.dart';
 import 'package:flutter/material.dart';
 import 'package:Way2Go/pages/Schedule.dart';
 import 'package:Way2Go/ui/widgets/AppBar.dart';
-import 'package:Way2Go/pages/Schedule.dart';
 import 'package:Way2Go/domain/models/providers/FavoriteStopTimesProvider.dart';
 import 'package:Way2Go/domain/models/Stop_Time.dart';
 import 'package:provider/provider.dart';
+import 'package:Way2Go/domain/models/Trip.dart';
+import 'package:Way2Go/data/Trip_fetcher.dart';
 
 class FavoritesPage extends StatefulWidget {
   const FavoritesPage({super.key});
@@ -14,6 +15,18 @@ class FavoritesPage extends StatefulWidget {
 }
 
 class _FavoritesPageState extends State<FavoritesPage> {
+  final TripsFetcher _tripsFetcher = TripsFetcher();
+
+  Future<String?> getArrivalDest(String trip_id) async {
+    final tripList = await _tripsFetcher.fetchTripsById(trip_id);
+
+    if (tripList.isNotEmpty) {
+      final trip = Trip.fromMap(tripList[0]);
+      return trip.trip_headsign;
+    }
+    return null;
+  }
+
   bool checkNumber(String input) {
     int? number = int.tryParse(input);
 
@@ -28,6 +41,8 @@ class _FavoritesPageState extends State<FavoritesPage> {
 
   @override
   Widget build(BuildContext context) {
+    final favorites =
+        context.watch<FavoriteStopTimesProvider>().favoriteStopTimes;
     return Scaffold(
       appBar: commonAppBar(
         title: 'Hi User!',
@@ -73,7 +88,48 @@ class _FavoritesPageState extends State<FavoritesPage> {
                   ),
                 ),
               ],
-            )
+            ),
+            Expanded(
+                child: favorites.isEmpty
+                    ? Center(child: Text("No favorites yet!"))
+                    : ListView.builder(
+                        itemCount: favorites.length,
+                        itemBuilder: (context, index) {
+                          final stopTime = favorites[index];
+                          String arrivalTimeStr = stopTime.arrivalTime;
+                          List<String> parts = arrivalTimeStr.split(':');
+                          DateTime now = DateTime.now();
+                          DateTime arrivalTime = DateTime(
+                            now.year,
+                            now.month,
+                            now.day,
+                            int.parse(parts[0]),
+                            int.parse(parts[1]),
+                            int.parse(parts[2]),
+                          );
+
+                          Duration diff = arrivalTime.difference(now);
+                          int minutes = diff.inMinutes;
+
+                          /*
+                          *Still need to fetch the Destination using the provided StopTime!
+                          */
+                          return Padding(
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 16.0),
+                            child: FutureBuilder<String?>(
+                              future: getArrivalDest(stopTime.tripID),
+                              builder: (context, snapshot) {
+                                String destination = snapshot.data ?? "Unknown";
+                                return _busTile(
+                                    stopTime,
+                                    stopTime.tripID.toString(),
+                                    destination,
+                                    minutes.toString() + " Minutes.");
+                              },
+                            ),
+                          );
+                        })),
           ],
         ),
       ),
@@ -147,10 +203,7 @@ class _FavoritesPageState extends State<FavoritesPage> {
               icon: Icon(
                 isFavorite ? Icons.favorite : Icons.favorite_border,
                 color: Colors.redAccent,
-              )
-
-              /*If the number in the parameter in is the StopTimes favorites, then the heart will be full, if not then it will be just its border! */
-              )
+              ))
         ],
       ),
     );
