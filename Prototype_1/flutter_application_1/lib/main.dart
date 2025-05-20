@@ -11,6 +11,8 @@ import 'package:Way2Go/domain/models/Stop.dart';
 import 'package:Way2Go/domain/models/Stop_Time.dart';
 import 'package:Way2Go/domain/models/Stop_Time_provider.dart';
 
+import 'package:device_preview/device_preview.dart';
+
 List<Stop> allStops = [];
 List<Stop_Time> allStopTimes = [];
 

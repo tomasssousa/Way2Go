@@ -41,6 +41,15 @@ class Stop {
     }
   }
 
+  static String? getStopNameById(int stopId) {
+    try {
+      return stopMap[stopId]?.stopName ?? null;
+    } catch (e) {
+      print('Error getting stop name for ID $stopId: $e');
+      return null;
+    }
+  }
+
   Stop.defaultStop()
       : stopID = 0,
         stopCode = null,
