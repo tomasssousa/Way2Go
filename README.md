@@ -161,6 +161,14 @@ This was our backlog at the beggining of sprint 3.
 
 ![sprint3begginingbacklog](docs/sprint3begginingbacklog.png)
 
+Before starting this sprint we worked on its planning. Our main goal was to focus on finally showing the timetable of a specific timetable on a new page and storing the user's favorite trips on a new tab. 
+
+Sprint Review: We have implemented queries to access the database, a new timetable screen that shows the timetable of a specific trip, ordered by the transports' arrival time and a new system that lets the user save his favorite trips on a new favorites screen.
+
+This was our backlog at the end of sprint 3.
+
+![sprint3endingbacklog](docs/sprint3endingbacklog.png)
+
 ### Final Release
 
 ## Sprint Retrospectives
@@ -190,3 +198,9 @@ What went wrong: Still struggled with accurately estimating effort based on the 
 What we will do to improve on the next sprints: Focus on mastering time and effort estimation (use lessons learned from previous sprints and apply improved estimation methods in the final sprint to demonstrate progress).
 
 ### Sprint 3
+
+What went well: 
+
+What went wrong:
+
+What we would do to improve if there was another sprint:
