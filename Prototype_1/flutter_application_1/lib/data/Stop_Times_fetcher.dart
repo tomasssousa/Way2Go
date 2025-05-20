@@ -31,4 +31,21 @@ class StopTimesFetcher {
       return [];
     }
   }
+
+  Future<List<Map<String, dynamic>>> fetchStopTimesByTripId(String tripId) async {
+    try {
+      QuerySnapshot querySnapshot = await _firestore
+          .collection('stop_times')
+          .where('trip_id', isEqualTo: tripId)
+          .orderBy('stop_sequence')
+          .get();
+
+      return querySnapshot.docs
+          .map((doc) => doc.data() as Map<String, dynamic>)
+          .toList();
+    } catch (e) {
+      print('Error fetching stop times by trip ID: $e');
+      return [];
+    }
+  }
 }

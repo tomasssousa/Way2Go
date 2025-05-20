@@ -7,6 +7,7 @@ import 'package:Way2Go/domain/models/Stop_Time.dart';
 import 'package:provider/provider.dart';
 import 'package:Way2Go/domain/models/Trip.dart';
 import 'package:Way2Go/data/Trip_fetcher.dart';
+import 'Timetable.dart';
 
 class FavoritesPage extends StatefulWidget {
   const FavoritesPage({super.key});
@@ -185,7 +186,14 @@ class _FavoritesPageState extends State<FavoritesPage> {
             ),
           ),
           ElevatedButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => TimetablePage(tripID: stopTime.tripID),
+                ),
+              );
+            },
             style: ElevatedButton.styleFrom(
               shape: StadiumBorder(),
               padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),

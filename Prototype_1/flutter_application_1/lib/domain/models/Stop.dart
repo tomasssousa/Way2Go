@@ -1,3 +1,5 @@
+import '../../data/Stops_fetcher.dart';
+
 class Stop {
   final int stopID;
   final String? stopCode;
@@ -41,6 +43,15 @@ class Stop {
     }
   }
 
+  static String? getStopNameById(int stopId) {
+    try {
+      return stopMap[stopId]?.stopName ?? null;
+    } catch (e) {
+      print('Error getting stop name for ID $stopId: $e');
+      return null;
+    }
+  }
+
   Stop.defaultStop()
       : stopID = 0,
         stopCode = null,
@@ -62,5 +73,22 @@ class Stop {
       stopLon: row[5],
       zoneID: row[6],
     );
+  }
+
+  static Future<void> initializeStops() async {
+    final stopsFetcher = StopsFetcher();
+    final stops = await stopsFetcher.fetchStops();
+    stopMap.clear();
+    for (var stop in stops) {
+      stopMap[int.parse(stop['stop_id'].toString())] = Stop(
+        stopID: int.parse(stop['stop_id'].toString()),
+        stopCode: stop['stop_code'],
+        stopName: stop['stop_name'],
+        stopDesc: stop['stop_desc'],
+        stopLat: double.parse(stop['stop_lat'].toString()),
+        stopLon: double.parse(stop['stop_lon'].toString()),
+        zoneID: stop['zone_id'],
+      );
+    }
   }
 }
