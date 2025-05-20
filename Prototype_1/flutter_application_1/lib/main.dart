@@ -11,6 +11,7 @@ import 'package:Way2Go/domain/models/Stop.dart';
 import 'package:Way2Go/domain/models/Stop_Time.dart';
 import 'package:Way2Go/domain/models/providers/Stop_Time_provider.dart';
 import 'package:Way2Go/domain/models/providers/FavoriteStopTimesProvider.dart';
+import 'package:Way2Go/pages/Map.dart';
 
 List<Stop> allStops = [];
 List<Stop_Time> allStopTimes = [];
@@ -51,7 +52,8 @@ class MyApp extends StatelessWidget {
         routes: {
           '/home': (context) => const HomePage(),
           '/schedule': (context) => const SchedulePage(),
-          '/favorites': (context) => const FavoritesPage(), // Add this route
+          '/favorites': (context) => const FavoritesPage(),
+          '/map': (context) => const MapPage(), // Add this route
         },
       ),
     );

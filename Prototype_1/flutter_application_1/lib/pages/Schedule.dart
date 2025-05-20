@@ -146,6 +146,7 @@ class _SchedulePageState extends State<SchedulePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       appBar: commonAppBar(
         title: 'Hi User!',
         onLeadingTap: () {},
@@ -245,8 +246,9 @@ class _SchedulePageState extends State<SchedulePage> {
                     ],
                   ),
                   padding: EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                  child: ListView(
+                    //crossAxisAlignment: CrossAxisAlignment.start,
+                    controller: scrollController,
                     children: [
                       Center(
                         child: Container(
@@ -265,7 +267,7 @@ class _SchedulePageState extends State<SchedulePage> {
                             fontSize: 16, fontWeight: FontWeight.bold),
                       ),
                       SizedBox(
-                        height: 8,
+                        height: 10,
                       ),
                       Row(
                         children: [
@@ -278,6 +280,7 @@ class _SchedulePageState extends State<SchedulePage> {
                             style: TextStyle(fontSize: 16),
                           ),
                           Spacer(),
+                          /*
                           ElevatedButton(
                               onPressed: () {},
                               style: ElevatedButton.styleFrom(
@@ -286,11 +289,14 @@ class _SchedulePageState extends State<SchedulePage> {
                                     borderRadius: BorderRadius.zero,
                                   )),
                               child: Icon(Icons.settings)),
+                        */
                         ],
                       ),
                       Divider(),
-                      Expanded(
+                      Flexible(
                         child: ListView.builder(
+                          keyboardDismissBehavior:
+                              ScrollViewKeyboardDismissBehavior.onDrag,
                           controller: scrollController,
                           shrinkWrap: true,
                           itemCount: filteredStopTimes.length,
@@ -347,9 +353,9 @@ class _SchedulePageState extends State<SchedulePage> {
             });
 
             if (index == 0) {
-              Navigator.pushReplacementNamed(context, '/home');
+              Navigator.pushReplacementNamed(context, '/schedule');
             } else if (index == 1) {
-              Navigator.pushReplacementNamed(context, '/location');
+              Navigator.pushReplacementNamed(context, '/map');
             } else if (index == 2) {
               Navigator.pushReplacementNamed(context, '/favorites');
             }
