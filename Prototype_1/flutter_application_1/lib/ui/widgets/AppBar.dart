@@ -29,20 +29,6 @@ AppBar commonAppBar({
             tooltip: 'Profile', // Optional tooltip
           )
         : null,
-    actions: actions ??
-        [
-          IconButton(
-            onPressed: () {
-              // Handle bell icon tap
-            },
-            icon: SvgPicture.asset(
-              'assets/icons/bell.svg',
-              height: 20,
-              width: 20,
-            ),
-            tooltip: 'Notifications', // Optional tooltip
-          ),
-        ],
   );
 }
 
