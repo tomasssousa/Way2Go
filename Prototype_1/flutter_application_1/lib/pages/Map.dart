@@ -15,7 +15,7 @@ class MapPage extends StatefulWidget {
 
 class _MapPageState extends State<MapPage> {
   int _currentIndex = 1; // Map is the second tab
-  bool isExpanded = false; //bool value to see if map is expanded or not
+  bool isExpanded = true; //bool value to see if map is expanded or not
   /*When the bool isExpanded is false it shows only a preview of the Map with the button above it See full map. When isExpanded is true, then it shows the entire map expanded and draws a button to Close it again!*/
   @override
   Widget build(BuildContext context) {
