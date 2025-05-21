@@ -121,19 +121,16 @@ class _SchedulePageState extends State<SchedulePage> {
         );
       }).toList();
 
-      // Debug message for stop times
       print('Loaded ${stopTimes.length} stop times');
       if (stopTimes.isEmpty) {
         print(
             'No stop times were loaded. Check the Firebase data or fetch logic.');
       }
 
-      // Add stop times to the provider
       final stopTimeProvider =
           Provider.of<StopTimeProvider>(context, listen: false);
       stopTimeProvider.setStopTimes(stopTimes);
 
-      // Update the state to indicate loading is complete
       setState(() {
         isLoading = false;
       });
@@ -236,7 +233,6 @@ class _SchedulePageState extends State<SchedulePage> {
                 print(
                     'Filtered stop times in ScrolllableSheet: ${filteredStopTimes.length}');
                 return Container(
-                  //the container with the bus stops
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius:
@@ -247,7 +243,6 @@ class _SchedulePageState extends State<SchedulePage> {
                   ),
                   padding: EdgeInsets.all(16),
                   child: ListView(
-                    //crossAxisAlignment: CrossAxisAlignment.start,
                     controller: scrollController,
                     children: [
                       Center(
@@ -294,41 +289,63 @@ class _SchedulePageState extends State<SchedulePage> {
                       ),
                       Divider(),
                       Flexible(
-                        child: ListView.builder(
-                          keyboardDismissBehavior:
-                              ScrollViewKeyboardDismissBehavior.onDrag,
-                          controller: scrollController,
-                          shrinkWrap: true,
-                          itemCount: filteredStopTimes.length,
-                          itemBuilder: (context, index) {
-                            final stopTime = filteredStopTimes[index];
-                            String arrivalTimeStr = stopTime.arrivalTime;
-                            List<String> parts = arrivalTimeStr.split(':');
-                            DateTime now = DateTime.now();
-                            DateTime arrivalTime = DateTime(
-                              now.year,
-                              now.month,
-                              now.day,
-                              int.parse(parts[0]),
-                              int.parse(parts[1]),
-                              int.parse(parts[2]),
-                            );
+                        child: Builder(
+                          builder: (context) {
+                            List<Stop_Time> sortedStopTimes = List.from(filteredStopTimes);
+                            sortedStopTimes.sort((a, b) {
+                              List<String> aParts = a.arrivalTime.split(':');
+                              List<String> bParts = b.arrivalTime.split(':');
+                              int aMinutes = int.parse(aParts[0]) * 60 + int.parse(aParts[1]);
+                              int bMinutes = int.parse(bParts[0]) * 60 + int.parse(bParts[1]);
+                              return aMinutes.compareTo(bMinutes);
+                            });
 
-                            Duration diff = arrivalTime.difference(now);
-                            int minutes = diff.inMinutes;
+                            return ListView.builder(
+                              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                              controller: scrollController,
+                              shrinkWrap: true,
+                              itemCount: sortedStopTimes.length,
+                              itemBuilder: (context, index) {
+                                final stopTime = sortedStopTimes[index];
+                                String arrivalTimeStr = stopTime.arrivalTime;
+                                List<String> parts = arrivalTimeStr.split(':');
+                                DateTime now = DateTime.now();
+                                DateTime arrivalTime = DateTime(
+                                  now.year,
+                                  now.month,
+                                  now.day,
+                                  int.parse(parts[0]),
+                                  int.parse(parts[1]),
+                                  int.parse(parts[2]),
+                                );
 
-                            if (minutes < 0) {
-                              return const SizedBox.shrink();
-                            }
-                            return FutureBuilder<String?>(
-                              future: getArrivalDest(stopTime.tripID),
-                              builder: (context, snapshot) {
-                                String destination = snapshot.data ?? "Unknown";
-                                return _busTile(
-                                  stopTime,
-                                  stopTime.tripID.toString(),
-                                  destination, // Use fetched destination
-                                  minutes.toString() + " Minutes",
+                                Duration diff = arrivalTime.difference(now);
+                                int minutes = diff.inMinutes;
+
+                                if (minutes < 0) {
+                                  return const SizedBox.shrink();
+                                }
+
+                                String displayTime;
+                                if (minutes > 90) {
+                                  String hour = arrivalTime.hour.toString().padLeft(2, '0');
+                                  String minute = arrivalTime.minute.toString().padLeft(2, '0');
+                                  displayTime = "Arrives at $hour:$minute";
+                                } else {
+                                  displayTime = "$minutes min";
+                                }
+
+                                return FutureBuilder<String?>(
+                                  future: getArrivalDest(stopTime.tripID),
+                                  builder: (context, snapshot) {
+                                    String destination = snapshot.data ?? "Unknown";
+                                    return _busTile(
+                                      stopTime,
+                                      stopTime.tripID.toString(),
+                                      destination,
+                                      displayTime,
+                                    );
+                                  },
                                 );
                               },
                             );
@@ -378,7 +395,7 @@ class _SchedulePageState extends State<SchedulePage> {
           //Find the stop ID by name
           print('User Submitted: $value');
 
-          Stop stop = Stop.defaultStop(); // Create an instance of Stop
+          Stop stop = Stop.defaultStop();
           int? stopID = stop.getStopIDByName(value);
 
           if (stopID != null) {
@@ -440,20 +457,24 @@ class _SchedulePageState extends State<SchedulePage> {
 
   Padding _initialTitle() {
     return Padding(
-      padding: const EdgeInsets.only(left: 10),
-      child: Text(
-        'Where do you want\nto go?',
-        style: TextStyle(
+      padding: const EdgeInsets.only(left: 10, right: 10),
+      child: Center(
+        child: Text(
+          'Where do you want\nto go?',
+          textAlign: TextAlign.center,
+          style: TextStyle(
             color: Colors.white,
-            fontSize: 25,
-            fontWeight: FontWeight.w600,
+            fontSize: 22, 
+            fontWeight: FontWeight.bold, 
             shadows: [
               Shadow(
                 blurRadius: 10.0,
                 color: Color(0xff415F74),
                 offset: Offset(2.0, 2.0),
               )
-            ]),
+            ],
+          ),
+        ),
       ),
     );
   }

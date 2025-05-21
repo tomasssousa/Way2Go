@@ -62,7 +62,16 @@ class _TimetablePageState extends State<TimetablePage> {
     final nowMinutes = now.hour * 60 + now.minute;
     final arrivalMinutes = arrival.hour * 60 + arrival.minute;
     final diff = arrivalMinutes - nowMinutes;
-    return diff >= 0 ? "$diff min" : "Departed";
+    if (diff > 90) {
+      // Show "Arrives at HH:MM"
+      final hour = arrival.hour.toString().padLeft(2, '0');
+      final minute = arrival.minute.toString().padLeft(2, '0');
+      return "Arrives at $hour:$minute";
+    }
+    if (diff < 0) {
+      return "Departed";
+    }
+    return "Arives in $diff minutes";
   }
 
   @override
@@ -93,7 +102,7 @@ class _TimetablePageState extends State<TimetablePage> {
                     return ListTile(
                       title: Text(stopName),
                       subtitle: Text(
-                        "Arrives in: ${_minutesToArrival(stopTime['arrival_time'])}",
+                        "${_minutesToArrival(stopTime['arrival_time'])}",
                       ),
                     );
                   },
