@@ -199,8 +199,9 @@ What we will do to improve on the next sprints: Focus on mastering time and effo
 
 ### Sprint 3
 
-What went well: 
+What went well: Successfully completed the planned tasks within the sprint timeline. Major functionalities of the application are working.
 
-What went wrong:
+What went wrong: Completing the tasks still took more time than expected
 
-What we would do to improve if there was another sprint:
+What we would do to improve if there was another sprint: Focus on finishing and polishing the main functionalities to ensure they are stable and well-tested before adding new features, Improve task management and communication between members to avoid duplicated efforts.
+
