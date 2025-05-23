@@ -3,7 +3,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 class TimetableFetcher {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  Future<List<Map<String, dynamic>>> fetchStopTimesForTrip(String tripId) async {
+  Future<List<Map<String, dynamic>>> fetchStopTimesForTrip(
+      String tripId) async {
     final query = await _firestore
         .collection('stop_times')
         .where('trip_id', isEqualTo: tripId)
@@ -19,4 +20,5 @@ class TimetableFetcher {
       return data['stop_name'] as String?;
     }
     return null;
-  }}
+  }
+}

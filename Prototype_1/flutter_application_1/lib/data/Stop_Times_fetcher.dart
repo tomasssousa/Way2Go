@@ -32,7 +32,8 @@ class StopTimesFetcher {
     }
   }
 
-  Future<List<Map<String, dynamic>>> fetchStopTimesByTripId(String tripId) async {
+  Future<List<Map<String, dynamic>>> fetchStopTimesByTripId(
+      String tripId) async {
     try {
       QuerySnapshot querySnapshot = await _firestore
           .collection('stop_times')
