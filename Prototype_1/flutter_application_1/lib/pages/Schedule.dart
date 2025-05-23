@@ -1,4 +1,5 @@
 import 'package:Way2Go/domain/models/providers/FavoriteStopTimesProvider.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:flutter/material.dart';
 import '../ui/widgets/AppBar.dart';
@@ -134,6 +135,10 @@ class _SchedulePageState extends State<SchedulePage> {
       setState(() {
         isLoading = false;
       });
+
+      final querySnapshot =
+          await FirebaseFirestore.instance.collection('stop_times2').get();
+      print('stop_times2 document count: ${querySnapshot.docs.length}');
     } catch (e) {
       // Handle errors
       print('Error loading data: $e');

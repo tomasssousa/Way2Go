@@ -6,7 +6,7 @@ class TimetableFetcher {
   Future<List<Map<String, dynamic>>> fetchStopTimesForTrip(
       String tripId) async {
     final query = await _firestore
-        .collection('stop_times')
+        .collection('stop_times2')
         .where('trip_id', isEqualTo: tripId)
         .get();
 
