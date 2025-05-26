@@ -292,79 +292,85 @@ class _SchedulePageState extends State<SchedulePage> {
                             style: TextStyle(fontSize: 16),
                           ),
                           Spacer(),
-                          /*
-                          ElevatedButton(
-                              onPressed: () {},
-                              style: ElevatedButton.styleFrom(
-                                  fixedSize: Size(5, 5),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.zero,
-                                  )),
-                              child: Icon(Icons.settings)),
-                        */
                         ],
                       ),
                       Divider(),
+                      if (filteredStopTimes.isEmpty)
+                        Center(
+                          child: Padding(
+                              padding: EdgeInsets.symmetric(vertical: 32),
+                              child: Text(
+                                "No Stop Times Yet!",
+                                style: TextStyle(
+                                    fontSize: 18, color: Colors.blueGrey),
+                              )),
+                        ),
                       // The bus tiles:
-                      ...() {
-                        List<Stop_Time> sortedStopTimes =
-                            List.from(filteredStopTimes);
-                        sortedStopTimes.sort((a, b) {
-                          List<String> aParts = a.arrivalTime.split(':');
-                          List<String> bParts = b.arrivalTime.split(':');
-                          int aMinutes =
-                              int.parse(aParts[0]) * 60 + int.parse(aParts[1]);
-                          int bMinutes =
-                              int.parse(bParts[0]) * 60 + int.parse(bParts[1]);
-                          return aMinutes.compareTo(bMinutes);
-                        });
+                      ...filteredStopTimes.isNotEmpty
+                          ? (() {
+                              List<Stop_Time> sortedStopTimes =
+                                  List.from(filteredStopTimes);
+                              sortedStopTimes.sort((a, b) {
+                                List<String> aParts = a.arrivalTime.split(':');
+                                List<String> bParts = b.arrivalTime.split(':');
+                                int aMinutes = int.parse(aParts[0]) * 60 +
+                                    int.parse(aParts[1]);
+                                int bMinutes = int.parse(bParts[0]) * 60 +
+                                    int.parse(bParts[1]);
+                                return aMinutes.compareTo(bMinutes);
+                              });
 
-                        return List.generate(sortedStopTimes.length, (index) {
-                          final stopTime = sortedStopTimes[index];
-                          String arrivalTimeStr = stopTime.arrivalTime;
-                          List<String> parts = arrivalTimeStr.split(':');
-                          DateTime now = DateTime.now();
-                          DateTime arrivalTime = DateTime(
-                            now.year,
-                            now.month,
-                            now.day,
-                            int.parse(parts[0]),
-                            int.parse(parts[1]),
-                            int.parse(parts[2]),
-                          );
+                              return List.generate(sortedStopTimes.length,
+                                  (index) {
+                                final stopTime = sortedStopTimes[index];
+                                String arrivalTimeStr = stopTime.arrivalTime;
+                                List<String> parts = arrivalTimeStr.split(':');
+                                DateTime now = DateTime.now();
+                                DateTime arrivalTime = DateTime(
+                                  now.year,
+                                  now.month,
+                                  now.day,
+                                  int.parse(parts[0]),
+                                  int.parse(parts[1]),
+                                  int.parse(parts[2]),
+                                );
 
-                          Duration diff = arrivalTime.difference(now);
-                          int minutes = diff.inMinutes;
+                                Duration diff = arrivalTime.difference(now);
+                                int minutes = diff.inMinutes;
 
-                          if (minutes < 0) {
-                            return const SizedBox.shrink();
-                          }
+                                if (minutes < 0) {
+                                  return const SizedBox.shrink();
+                                }
 
-                          String displayTime;
-                          if (minutes > 90) {
-                            String hour =
-                                arrivalTime.hour.toString().padLeft(2, '0');
-                            String minute =
-                                arrivalTime.minute.toString().padLeft(2, '0');
-                            displayTime = "Arrives at $hour:$minute";
-                          } else {
-                            displayTime = "$minutes min";
-                          }
+                                String displayTime;
+                                if (minutes > 90) {
+                                  String hour = arrivalTime.hour
+                                      .toString()
+                                      .padLeft(2, '0');
+                                  String minute = arrivalTime.minute
+                                      .toString()
+                                      .padLeft(2, '0');
+                                  displayTime = "Arrives at $hour:$minute";
+                                } else {
+                                  displayTime = "$minutes min";
+                                }
 
-                          return FutureBuilder<String?>(
-                            future: getArrivalDest(stopTime.tripID),
-                            builder: (context, snapshot) {
-                              String destination = snapshot.data ?? "Unknown";
-                              return _busTile(
-                                stopTime,
-                                stopTime.tripID.toString(),
-                                destination,
-                                displayTime,
-                              );
-                            },
-                          );
-                        });
-                      }(),
+                                return FutureBuilder<String?>(
+                                  future: getArrivalDest(stopTime.tripID),
+                                  builder: (context, snapshot) {
+                                    String destination =
+                                        snapshot.data ?? "Unknown";
+                                    return _busTile(
+                                      stopTime,
+                                      stopTime.tripID.toString(),
+                                      destination,
+                                      displayTime,
+                                    );
+                                  },
+                                );
+                              });
+                            })()
+                          : [],
                       /*
                       _busTile("204", "Foz", "5 minutes"),
                       _busTile("404", "TIC- Campanhã", "12 minutes"),
