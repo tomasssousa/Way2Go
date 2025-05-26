@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:Way2Go/firebase_options.dart';
 import 'package:Way2Go/pages/Schedule.dart';
 import 'package:provider/provider.dart';
-import 'ui/widgets/map.dart';
 import 'package:Way2Go/pages/Home.dart';
 import 'package:Way2Go/pages/Favorites.dart';
 import 'package:Way2Go/domain/models/providers/FilteredStopTimeProvider.dart';

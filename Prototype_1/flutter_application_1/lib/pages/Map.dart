@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:Way2Go/ui/widgets/AppBar.dart';
 import 'package:Way2Go/ui/widgets/map.dart';
-import 'package:flutter_map/flutter_map.dart';
-import 'package:latlong2/latlong.dart';
-import 'package:url_launcher/url_launcher.dart';
-import 'package:Way2Go/domain/models/Stop.dart';
 
 class MapPage extends StatefulWidget {
   const MapPage({super.key});
