@@ -33,9 +33,21 @@ class _SchedulePageState extends State<SchedulePage> {
   final TextEditingController searchController = TextEditingController();
 
   bool isLoading = true;
+  FilteredStopTimeProvider? _filteredProvider;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    //cache the previous reference
+    _filteredProvider ??= context.read<FilteredStopTimeProvider>();
+    //we need to define the context.read here since we can't do it inside de dispose method!
+  }
 
   @override
   void dispose() {
+    _filteredProvider?.clearFilteredStopTimes(
+        notify:
+            false); //clears the filterd times, so that it does not show again when leaving and coming back to the schedule page!
     searchController.dispose();
     super.dispose();
   }

@@ -12,8 +12,8 @@ class FilteredStopTimeProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void clearFilteredStopTimes() {
+  void clearFilteredStopTimes({bool notify = true}) {
     _filteredStopTimes = [];
-    notifyListeners();
+    if (notify) notifyListeners();
   }
 }
