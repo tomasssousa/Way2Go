@@ -171,6 +171,10 @@ This was our backlog at the end of sprint 3.
 
 ### Final Release
 
+For the final released, we just fixed some bugs pointed out by the teacher and did other minor changes. Just a general cleanup.
+
+We also prepared the pitch and the demo to present at class.
+
 ## Sprint Retrospectives
 
 ### Sprint 0
